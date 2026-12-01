@@ -1,5 +1,6 @@
 /* WDG visit counter (Business Management → Site Health). No cookies, nothing stored in the browser,
    no IP addresses kept. Sends: one count per page view (page, which site sent you, phone/tablet/computer),
+   the country your device's time zone points to, which advert or tagged link sent you (utm_source/utm_campaign),
    how long the page was on screen, a count when you tap call/email/WhatsApp or send a contact form,
    and page errors (with web/email addresses, quoted text and long numbers removed). Load with
    <script src="/visits.js" data-k="<site key>" defer></script>. */
@@ -12,11 +13,13 @@ function send(o){o.k=k;o.p=o.p||p;o.m=m;var d=JSON.stringify(o);try{if(navigator
 // Time on screen: add up the visible spells; send what's new each time the page is hidden or left.
 var vis=document.visibilityState!=="hidden",since=Date.now(),ms=0,sentAny=false,done={};
 function flush(path){if(vis){ms+=Date.now()-since;since=Date.now()}var t=Math.round(ms/1000);if(t>=1){send({e:"time",t:t,c:sentAny?1:undefined,p:path||p});sentAny=true;ms=0}}
-function start(ref){ms=0;sentAny=false;done={};since=Date.now();send({r:ref})}
+var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+function tagOf(){try{var q=new URLSearchParams(location.search),g={s:q.get("utm_source")||"",c:q.get("utm_campaign")||"",a:q.get("gclid")?"g":q.get("fbclid")?"f":q.get("msclkid")?"m":""};return g.s||g.a?{s:g.s.slice(0,60),c:g.c.slice(0,60),a:g.a}:undefined}catch(e){}}
+function start(ref,first){ms=0;sentAny=false;done={};since=Date.now();send({r:ref,z:z,g:first?tagOf():undefined})}
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){flush();vis=false}else{vis=true;since=Date.now()}});
 window.addEventListener("pagehide",function(){flush();vis=false});
 window.addEventListener("pageshow",function(e){if(e.persisted){vis=true;since=Date.now()}});
-start(document.referrer);
+start(document.referrer,1);
 // Single-page sites: count each new page the visitor moves to.
 function moved(){var n=location.pathname;if(n===p)return;var old=p;flush(old);p=n;start(location.origin+old)}
 try{["pushState","replaceState"].forEach(function(f){var o=history[f];history[f]=function(){var r=o.apply(this,arguments);setTimeout(moved,0);return r}});window.addEventListener("popstate",moved)}catch(e){}
