@@ -24,7 +24,8 @@ const RELATED = `<section><h2>Also from WDG</h2><ul>
 <li><a href="https://wdg-farm-dash.com">WDG Farm Dash</a> — farm management app from WDG Agriculture</li></ul></section>`;
 
 const SUMMARY = `<h1>WDG Videography — one Cheltenham studio for business systems, video, photography and websites</h1>
-<p>One studio for everything your business needs: custom systems to run it, video and photography for your social media and website, and the website itself. No juggling a developer, a photographer, a videographer and a web designer. WDG Videography works with businesses in Cheltenham, Gloucestershire and across England.</p>${NAV}`;
+<p>One studio for everything your business needs: custom systems to run it, video and photography for your social media and website, and the website itself. No juggling a developer, a photographer, a videographer and a web designer. WDG Videography works with businesses in Cheltenham, Gloucestershire and across England.</p>
+<h2>What WDG does</h2>${servicePages.map((p) => `<h3><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></h3><p>${esc(p.intro)}</p>`).join("")}${NAV}`;
 
 const wrap = (inner) => `<div id="root"><main>${inner}${CONTACT}${RELATED}</main></div>`;
 
@@ -91,6 +92,18 @@ for (const [slug, m] of Object.entries(routes)) {
   fs.mkdirSync(path.join(out, slug), { recursive: true });
   fs.writeFileSync(path.join(out, slug, "index.html"), h);
   console.log("prerendered:", slug);
+}
+
+// Not found: Vercel serves this with a real 404 status for any address that isn't a page
+// (vercel.json has no catch-all rewrite), so search engines don't index empty copies of the
+// home page. It's the same app shell, so visitors still see the site's own 404 screen.
+{
+  const nf = base
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>Page not found | WDG Videography</title>`)
+    .replace(/<meta name="robots" content="[^"]*" ?\/?>/, `<meta name="robots" content="noindex" />`)
+    .replace(/<link rel="canonical" href="[^"]*" ?\/?>/, "");
+  fs.writeFileSync(path.join(out, "404.html"), fill(nf, wrap(`<h1>Page not found</h1><p>The page you're looking for doesn't exist or has been moved.</p>${NAV}`)));
+  console.log("prerendered: 404");
 }
 
 // Home page last, so the routes above were built from the empty shell.

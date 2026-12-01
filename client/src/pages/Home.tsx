@@ -21,8 +21,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Business Systems, Video, Photography & Websites in Cheltenham — One Studio"
-        description="One Cheltenham studio for everything your business needs: custom systems to run it, video and photography for your socials, and the website that brings customers in. Websites from £800, films from £450."
+        title="Video, Websites & Systems in Cheltenham"
+        description="One Cheltenham studio for your business: systems to run it, video and photos for your socials, and the website that brings customers in. Websites from £800."
         keywords="videography Cheltenham, app development Cheltenham, video production Gloucestershire, cinematic video production, brand videos, social media content creation, corporate video, promotional video, marketing agency Cheltenham, website design Cheltenham, digital marketing Gloucestershire, WDG Videography"
         canonicalUrl="https://www.wdgvideography.com/"
       />
