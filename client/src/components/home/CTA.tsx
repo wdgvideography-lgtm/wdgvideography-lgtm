@@ -75,11 +75,12 @@ export default function CTA() {
           <div className="flex flex-wrap gap-x-8 gap-y-2 mt-6 text-white/70">
             <a href="mailto:will@wdgvideography.com" className="hover:text-gold transition-colors">will@wdgvideography.com</a>
             <a href="tel:+447584065559" className="hover:text-gold transition-colors">+44 7584 065559</a>
+            <a href="https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20my%20business." target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">WhatsApp</a>
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href="/contact" className="pill gold !text-[16px] !px-7 !py-4">Book a consultation →</a>
-          <a href="/#showreel" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">Watch the reel again</a>
+          <a href="https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20my%20business." target="_blank" rel="noopener noreferrer" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">Message me on WhatsApp</a>
         </div>
       </div>
       </div>

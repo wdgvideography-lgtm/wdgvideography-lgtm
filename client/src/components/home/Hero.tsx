@@ -105,11 +105,11 @@ export default function Hero() {
         >
           <p className="eyebrow !text-white/70 mb-4">WDG Videography · Cheltenham</p>
           <h2 className="font-display text-[clamp(44px,7vw,120px)] leading-[.95] max-w-[12ch]">
-            One studio for <i className="text-gold">everything</i> your business needs.
+            Film that sells. <i className="text-gold">A website that books.</i>
           </h2>
           <div className="flex flex-wrap gap-3 mt-8">
             <a href="/get-a-quote" className="pill !bg-white !text-foreground hover:!bg-gold">Get my price</a>
-            <a href="#services" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">See what we do</a>
+            <a href="https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20video%20or%20a%20website%20for%20my%20business." target="_blank" rel="noopener noreferrer" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">WhatsApp Will</a>
           </div>
           <p className="mt-3 text-[13px] text-white/85">Instant guide price · No obligation</p>
         </div>
