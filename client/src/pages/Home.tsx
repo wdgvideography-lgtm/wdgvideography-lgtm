@@ -12,7 +12,10 @@ import WorkShowcase from "@/components/home/WorkShowcase";
 import Websites from "@/components/home/Websites";
 import PhoneFan from "@/components/home/PhoneFan";
 import ColourGrade from "@/components/home/ColourGrade";
-import Services, { Prices } from "@/components/home/Services";
+import { Prices } from "@/components/home/Services";
+import ScrollFilm from "@/components/home/ScrollFilm";
+import WhatWeMake from "@/components/home/WhatWeMake";
+import DroneFlight from "@/components/home/DroneFlight";
 import { Marquee, Apps } from "@/components/home/Closing";
 import Journey from "@/components/home/Journey";
 import CTA from "@/components/home/CTA";
@@ -30,18 +33,19 @@ export default function Home() {
         <ErrorBoundary silent><Navbar /></ErrorBoundary>
         <main>
           <ErrorBoundary silent><Hero /></ErrorBoundary>
-          <ErrorBoundary silent><Intro /></ErrorBoundary>
-          <ErrorBoundary silent><WorkShowcase /></ErrorBoundary>
-        <ErrorBoundary silent><Websites /></ErrorBoundary>
-          <ErrorBoundary silent><PhoneFan /></ErrorBoundary>
-          <ErrorBoundary silent><Marquee /></ErrorBoundary>
-          <ErrorBoundary silent><ColourGrade /></ErrorBoundary>
-          <ErrorBoundary silent><Services /></ErrorBoundary>
-          <ErrorBoundary silent><Prices /></ErrorBoundary>
-          <ErrorBoundary silent><Apps /></ErrorBoundary>
-          <ErrorBoundary silent><Journey /></ErrorBoundary>
+          <ErrorBoundary silent><ScrollFilm /></ErrorBoundary>
+          <div data-drone="Who we are"><ErrorBoundary silent><Intro /></ErrorBoundary></div>
+          <ErrorBoundary silent><WhatWeMake /></ErrorBoundary>
+          <div data-drone="The work"><ErrorBoundary silent><WorkShowcase /></ErrorBoundary></div>
+          <div data-drone="Websites"><ErrorBoundary silent><Websites /></ErrorBoundary></div>
+          <div data-drone="Socials"><ErrorBoundary silent><PhoneFan /><Marquee /></ErrorBoundary></div>
+          <div data-drone="The grade"><ErrorBoundary silent><ColourGrade /></ErrorBoundary></div>
+          <div data-drone="Prices"><ErrorBoundary silent><Prices /></ErrorBoundary></div>
+          <div data-drone="Apps"><ErrorBoundary silent><Apps /></ErrorBoundary></div>
+          <div data-drone="How it works"><ErrorBoundary silent><Journey /></ErrorBoundary></div>
           <ErrorBoundary silent><CTA /></ErrorBoundary>
         </main>
+        <ErrorBoundary silent><DroneFlight /></ErrorBoundary>
         <ErrorBoundary silent><Footer /></ErrorBoundary>
       </div>
     </>
