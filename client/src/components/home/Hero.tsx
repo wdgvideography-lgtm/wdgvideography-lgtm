@@ -9,6 +9,9 @@ import { WDG_PATH, WDG_W, WDG_H } from "./wdgpath";
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   const word = useRef<SVGGElement>(null);
+  // The same transform is applied to the knockout and to the 3D wall groups, so the walls sit inside the letters.
+  const extra = useRef<(SVGGElement | SVGUseElement | null)[]>([]);
+  const walls = useRef<(SVGUseElement | null)[]>([]);
   const mask = useRef<HTMLDivElement>(null);
   const under = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -48,7 +51,13 @@ export default function Hero() {
         if (r.bottom > 0) playVideo(video.current); else pauseVideo(video.current);
         const z = easeInOut(clamp(p / 0.75));
         const { w, h, base } = geo.current;
-        if (word.current) word.current.setAttribute("transform", `translate(${w / 2} ${h / 2}) scale(${base * (1 + z * 38)})`);
+        const sc = base * (1 + z * 38);
+        const tf = `translate(${w / 2} ${h / 2}) scale(${sc})`;
+        if (word.current) word.current.setAttribute("transform", tf);
+        extra.current.forEach((g) => g?.setAttribute("transform", tf));
+        // Wall depth in screen pixels grows as we dive in, so the letters read as thick 3D blocks.
+        const depth = (Math.min(w, 1400) * 0.016 + z * 90) / sc;
+        walls.current.forEach((u, i) => u?.setAttribute("transform", `translate(${depth * (i ? 0.45 : 1) * 0.55} ${depth * (i ? 0.45 : 1)})`));
         if (mask.current) mask.current.style.opacity = String(1 - clamp((p - 0.62) / 0.12));
         if (under.current) under.current.style.opacity = String(1 - clamp(p / 0.15));
         if (overlay.current) overlay.current.style.opacity = String(clamp((p - 0.76) / 0.12));
@@ -83,6 +92,21 @@ export default function Hero() {
                 </g>
               </mask>
             </defs>
+            <defs>
+              <path id="wdg-glyph" d={WDG_PATH} transform={`translate(${(-WDG_W / 2).toFixed(1)} ${(WDG_H / 2).toFixed(1)})`} />
+              <clipPath id="wdg-clip"><use ref={(el) => { extra.current[0] = el; }} href="#wdg-glyph" /></clipPath>
+              {[0, 1].map((i) => (
+                <mask key={i} id={`wdg-wall-${i}`} maskUnits="userSpaceOnUse" x="-100000" y="-100000" width="200000" height="200000">
+                  <rect x="-100000" y="-100000" width="200000" height="200000" fill="#fff" />
+                  <g ref={(el) => { extra.current[1 + i] = el; }}><use ref={(el) => { walls.current[i] = el; }} href="#wdg-glyph" fill="#000" /></g>
+                </mask>
+              ))}
+            </defs>
+            {/* Inner walls of the letters: a dark deep side, a warm lit edge nearer the face. */}
+            <g clipPath="url(#wdg-clip)">
+              <rect ref={(el) => { rects.current[2] = el; }} width="1000" height="1000" fill="#17140f" opacity=".92" mask="url(#wdg-wall-0)" />
+              <rect ref={(el) => { rects.current[3] = el; }} width="1000" height="1000" fill="var(--color-gold-dark)" opacity=".85" mask="url(#wdg-wall-1)" />
+            </g>
             <rect ref={(el) => { rects.current[1] = el; }} width="1000" height="1000" fill="var(--background)" mask="url(#wdg-knockout)" />
           </svg>
           <h1 className="sr-only">WDG Videography: one Cheltenham studio for business systems, video, photography, social media and websites</h1>
