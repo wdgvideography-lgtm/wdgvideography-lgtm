@@ -1,6 +1,6 @@
 /**
- * BuildFilm — the homepage hero. An empty space is built, frame by frame as you scroll,
- * into a lit set on location, with huge condensed headlines over it ("NOTHING HERE. YET." → "ONE STUDIO. ALL OF IT HERE.").
+ * BuildFilm — the homepage hero. A film played frame by frame as you scroll (high street at dawn → from the air →
+ * up close → screen to street), with huge condensed headlines over it ("YOUR PLACE. YOUR STORY." → "ONE STUDIO. ALL OF IT HERE.").
  * Frames are drawn on a canvas (scrubbing a <video> stutters); landscape frames on wide screens, portrait on phones.
  * Reduced motion: the finished frame and the closing headline, no scrubbing.
  */
@@ -9,10 +9,10 @@ import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
 import { FILM, frameUrl } from "./buildFilm";
 
 const CHAPTERS = [
-  { from: -1, to: 0.17, n: "01", lines: ["Nothing", "here. Yet."], body: "Every business starts as an empty room and a good idea." },
-  { from: 0.22, to: 0.5, n: "02", lines: ["We build", "the lot."], body: "The system that runs it, the film that sells it, the website that books it." },
-  { from: 0.55, to: 0.8, n: "03", lines: ["Lights.", "Camera."], body: "Your shoot, lit and graded by us. No agency, no middlemen, one invoice." },
-  { from: 0.85, to: 2, n: "04", lines: ["One studio.", "All of it here."], body: "", cta: true },
+  { from: -1, to: 0.19, n: "01", lines: ["Your place.", "Your story."], body: "Dawn over the fields and the high street, filmed the way your customers see it." },
+  { from: 0.23, to: 0.44, n: "02", lines: ["From", "the air."], body: "Drone footage of the land, the farm and the town around you." },
+  { from: 0.48, to: 0.64, n: "03", lines: ["Up", "close."], body: "Lens, light and the small details that make people want it." },
+  { from: 0.69, to: 2, n: "04", lines: ["One studio.", "All of it here."], body: "Then the website that books it and the system that runs it.", cta: true },
 ];
 const WHATSAPP = "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20video%20or%20a%20website%20for%20my%20business.";
 
@@ -200,7 +200,7 @@ export default function BuildFilm() {
   }
 
   return (
-    <section ref={section} id="home" className="relative bg-ink" style={{ height: "620vh" }} aria-label="Introduction">
+    <section ref={section} id="home" className="relative bg-ink" style={{ height: "760vh" }} aria-label="Introduction">
       {h1}
       <div className="sticky top-0 h-[100svh] overflow-hidden text-white">
         <canvas ref={canvas} className="absolute inset-0 w-full h-full" aria-hidden="true" />
@@ -225,9 +225,9 @@ export default function BuildFilm() {
           </div>
         ))}
 
-        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO BUILD</div>
+        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO PLAY</div>
 
-        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none">{FILM.credit}</p>
+        <p className={`${chapter === 0 ? "hidden sm:block" : ""} absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none`}>{FILM.credit}</p>
 
       </div>
     </section>

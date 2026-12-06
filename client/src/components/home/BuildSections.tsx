@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, useReveal } from "@/hooks/useReveal";
-import { FILM } from "./buildFilm";
+import { SLIDER } from "./buildFilm";
 
 const JOBS = [
   { n: "01", title: "System", price: "from £1,500", text: "Bookings, staff, stock and records in one app built around how you work.", href: "/app-development" },
@@ -95,7 +95,7 @@ export function ProofBand() {
 export function EmptyOpen() {
   const ref = useReveal<HTMLElement>();
   const [pos, setPos] = useState(50);
-  const base = FILM.path;
+  const base = SLIDER;
   const drag = (e: React.PointerEvent<HTMLDivElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
     setPos(Math.round(clamp((e.clientX - b.left) / b.width) * 100));

@@ -1,8 +1,10 @@
 /**
- * The homepage hero film: licensed Artlist stock, cut by WDG (empty warehouse → studio set-up →
- * lights on → filming on location → a shop on camera). Frames live in /film/build-art/{d,m}/.
- * d = landscape frames for wide screens, m = portrait frames for phones.
+ * The homepage hero film: licensed Artlist stock, cut by WDG in four parts that each keep their own style:
+ * first light on a Cotswold high street (dissolves) → from the air (zooms) → up close (hard cuts) → screen to street (slides).
+ * Frames live in /film/hero/{d,m}/ (d = landscape for wide screens, m = portrait for phones).
+ * The Empty / Open slider uses its own two stills in /film/build-art/.
  */
-export const FILM = { credit: "Film: licensed stock, edited by WDG", d: 135, m: 135, path: "/film/build-art/" };
+export const FILM = { credit: "Film: licensed stock, edited by WDG", d: 177, m: 177, path: "/film/hero/" };
+export const SLIDER = "/film/build-art/";
 
 export const frameUrl = (set: "d" | "m", i: number) => `${FILM.path}${set}/${String(i + 1).padStart(3, "0")}.webp`;
