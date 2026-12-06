@@ -6,19 +6,16 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import Hero from "@/components/home/Hero";
-import Intro from "@/components/home/Intro";
+import BuildFilm from "@/components/home/BuildFilm";
+import { PickAJob, ProofBand, EmptyOpen, FirstLook } from "@/components/home/BuildSections";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import Websites from "@/components/home/Websites";
 import PhoneFan from "@/components/home/PhoneFan";
 import ColourGrade from "@/components/home/ColourGrade";
 import { Prices } from "@/components/home/Services";
-import ScrollFilm from "@/components/home/ScrollFilm";
-import WhatWeMake from "@/components/home/WhatWeMake";
 import DroneFlight from "@/components/home/DroneFlight";
 import { Marquee, Apps } from "@/components/home/Closing";
 import Journey from "@/components/home/Journey";
-import CTA from "@/components/home/CTA";
 
 export default function Home() {
   return (
@@ -32,10 +29,10 @@ export default function Home() {
       <div className="relative min-h-screen bg-background" style={{ overflowX: "clip" }}>
         <ErrorBoundary silent><Navbar /></ErrorBoundary>
         <main>
-          <ErrorBoundary silent><Hero /></ErrorBoundary>
-          <ErrorBoundary silent><ScrollFilm /></ErrorBoundary>
-          <div data-drone="Who we are"><ErrorBoundary silent><Intro /></ErrorBoundary></div>
-          <ErrorBoundary silent><WhatWeMake /></ErrorBoundary>
+          <ErrorBoundary silent><BuildFilm /></ErrorBoundary>
+          <ErrorBoundary silent><PickAJob /></ErrorBoundary>
+          <ErrorBoundary silent><ProofBand /></ErrorBoundary>
+          <ErrorBoundary silent><EmptyOpen /></ErrorBoundary>
           <div data-drone="The work"><ErrorBoundary silent><WorkShowcase /></ErrorBoundary></div>
           <div data-drone="Websites"><ErrorBoundary silent><Websites /></ErrorBoundary></div>
           <div data-drone="Socials"><ErrorBoundary silent><PhoneFan /><Marquee /></ErrorBoundary></div>
@@ -43,7 +40,7 @@ export default function Home() {
           <div data-drone="Prices"><ErrorBoundary silent><Prices /></ErrorBoundary></div>
           <div data-drone="Apps"><ErrorBoundary silent><Apps /></ErrorBoundary></div>
           <div data-drone="How it works"><ErrorBoundary silent><Journey /></ErrorBoundary></div>
-          <ErrorBoundary silent><CTA /></ErrorBoundary>
+          <ErrorBoundary silent><FirstLook /></ErrorBoundary>
         </main>
         <ErrorBoundary silent><DroneFlight /></ErrorBoundary>
         <ErrorBoundary silent><Footer /></ErrorBoundary>

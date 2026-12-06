@@ -253,3 +253,15 @@ select.field { appearance: none; -webkit-appearance: none; }
 @keyframes prop { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
 .drone-rec { animation: pulse 1s ease-in-out infinite; }
 .drone-clap { background: repeating-linear-gradient(-55deg, #f5f0e6 0 8px, #1d1a16 8px 16px); }
+
+/* Poster type for the BuildFilm homepage (condensed, all caps) */
+.cond { font-family: "Anton", "Impact", "Arial Narrow", sans-serif; font-weight: 400; letter-spacing: -.005em; }
+.bf-ch { pointer-events: none; }
+.bf-ch .bf-line > span { transform: translateY(105%); transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.bf-ch.on .bf-line > span { transform: none; }
+.bf-ch:not(.on) .bf-line > span { transform: translateY(-105%); transition-duration: .35s; transition-delay: 0s !important; }
+.bf-ch .bf-body, .bf-ch > p:first-child { opacity: 0; transform: translateY(12px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.bf-ch.on .bf-body, .bf-ch.on > p:first-child { opacity: 1; transform: none; transition-delay: .2s; }
+.pick { transition: background .35s ease, color .35s ease; }
+@media (hover: hover) and (pointer: fine) { .pick:hover { background: var(--color-ink); color: var(--color-paper); } .pick:hover span { color: inherit; } }
+@media (prefers-reduced-motion: reduce) { .bf-ch .bf-line > span, .bf-ch .bf-body { transition: none; } }
