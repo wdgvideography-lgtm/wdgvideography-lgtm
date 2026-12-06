@@ -63,6 +63,7 @@ export default function BuildFilm() {
     let drawn = -1;
     let shown = progress(); // start where the visitor already is (mid-page loads)
     let raf = 0, visible = false, lastCh = -1, idleId = 0;
+    let pendingStart: (() => void) | null = null;
     const count = () => FILM[set];
     const kick = () => { if (!raf && (visible || reduced)) raf = requestAnimationFrame(tick); };
 
@@ -106,7 +107,8 @@ export default function BuildFilm() {
         const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
         if (ric) idleId = ric(rest, { timeout: 1500 }); else window.setTimeout(rest, 200);
       };
-      if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+      if (pendingStart) window.removeEventListener("load", pendingStart);
+      if (document.readyState === "complete") start(); else { pendingStart = start; window.addEventListener("load", start, { once: true }); }
     };
 
     const size = () => {
@@ -172,6 +174,7 @@ export default function BuildFilm() {
       cancelAnimationFrame(raf);
       const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
       if (idleId && cic) cic(idleId);
+      if (pendingStart) window.removeEventListener("load", pendingStart);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", kick);
       claimDarkNav("build", false);

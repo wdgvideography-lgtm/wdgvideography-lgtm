@@ -111,7 +111,7 @@ export function EmptyOpen() {
         <img src={`${base}empty.webp`} alt="An empty, dark warehouse" className="absolute inset-0 w-full h-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} loading="lazy" width={1600} height={900} />
         <span className="absolute left-4 top-4 font-mono text-[11px] tracking-[.18em] text-white/90 bg-black/40 px-2 py-1 rounded" aria-hidden="true">EMPTY</span>
         <span className="absolute right-4 top-4 font-mono text-[11px] tracking-[.18em] text-ink bg-gold px-2 py-1 rounded" aria-hidden="true">OPEN</span>
-        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-label="Drag to compare the empty space with the finished set" className="peer absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-label="Drag to compare the empty warehouse with the finished shop" className="peer absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
         <div className="absolute top-0 bottom-0 w-[2px] bg-gold pointer-events-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white" style={{ left: `${pos}%` }} aria-hidden="true">
           <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 w-12 h-12 rounded-full bg-gold text-ink grid place-items-center font-mono text-[12px]">⇆</span>
         </div>
