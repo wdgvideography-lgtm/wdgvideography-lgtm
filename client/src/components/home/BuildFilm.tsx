@@ -131,6 +131,7 @@ export default function BuildFilm() {
       const W = cv.width, H = cv.height;
       const s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
       const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.imageSmoothingQuality = "high";
       ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
       return true;
     };
