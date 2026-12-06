@@ -7,9 +7,9 @@ import { useEffect, useState } from "react";
 export type FilmKey = "ai" | "art";
 export const DEFAULT_FILM: FilmKey = "ai";
 
-export const FILMS: Record<FilmKey, { label: string; d: number; m: number; path: string }> = {
-  ai: { label: "AI film", d: 106, m: 106, path: "/film/build-ai/" },
-  art: { label: "Artlist edit", d: 135, m: 135, path: "/film/build-art/" },
+export const FILMS: Record<FilmKey, { label: string; credit: string; d: number; m: number; path: string }> = {
+  ai: { label: "AI film", credit: "Film: AI illustration, not a client job", d: 106, m: 106, path: "/film/build-ai/" },
+  art: { label: "Artlist edit", credit: "Film: licensed stock, edited by WDG", d: 135, m: 135, path: "/film/build-art/" },
 };
 
 const EVT = "wdg-film";

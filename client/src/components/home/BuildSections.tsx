@@ -8,7 +8,7 @@ import { clamp, prefersReducedMotion, useReveal } from "@/hooks/useReveal";
 import { FILMS, useFilm } from "./buildFilm";
 
 const JOBS = [
-  { n: "01", title: "System", price: "from £1,500", text: "Bookings, staff, stock and records in one app built around how you work.", href: "/app-development" },
+  { n: "01", title: "System", price: "priced on your brief", text: "Bookings, staff, stock and records in one app built around how you work.", href: "/app-development" },
   { n: "02", title: "Website", price: "from £800", text: "Fast, search-ready, filled with our own photos and film.", href: "/website-design" },
   { n: "03", title: "Film", price: "from £450", text: "Brand films and reels, shot and graded properly.", href: "/video-production" },
   { n: "04", title: "Photos", price: "from £15 an image", text: "Product and social photos, studio-lit and edited.", href: "/product-photography" },
@@ -70,7 +70,7 @@ function Count({ to, pre }: { to: number; pre: string }) {
     io.observe(s);
     return () => { io.disconnect(); cancelAnimationFrame(raf); };
   }, [to, pre]);
-  return <span ref={el} aria-label={pre + fmt.format(to)}>{pre}0</span>;
+  return <><span ref={el} aria-hidden="true">{pre}0</span><span className="sr-only">{pre + fmt.format(to)}</span></>;
 }
 
 export function ProofBand() {
@@ -82,10 +82,9 @@ export function ProofBand() {
       </h2>
       <dl className="grid grid-cols-2 gap-x-8 gap-y-10">
         {STATS.map((s) => (
-          <div key={s.label} className="rv border-t border-white/20 pt-4">
-            <dt className="sr-only">{s.label}</dt>
-            <dd className="cond text-[clamp(56px,6vw,96px)] leading-none"><Count to={s.to} pre={s.pre} /></dd>
-            <dd className="text-[14px] text-white/70 mt-2 max-w-[24ch]">{s.label}</dd>
+          <div key={s.label} className="rv border-t border-white/20 pt-4 flex flex-col">
+            <dt className="order-2 text-[14px] text-white/70 mt-2 max-w-[24ch]">{s.label}</dt>
+            <dd className="order-1 cond text-[clamp(56px,6vw,96px)] leading-none"><Count to={s.to} pre={s.pre} /></dd>
           </div>
         ))}
       </dl>
@@ -98,21 +97,25 @@ export function EmptyOpen() {
   const film = useFilm();
   const [pos, setPos] = useState(50);
   const base = FILMS[film].path;
+  const drag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const b = e.currentTarget.getBoundingClientRect();
+    setPos(Math.round(clamp((e.clientX - b.left) / b.width) * 100));
+  };
   return (
     <section ref={ref} data-drone="Empty / open" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[14vh] pb-[6vh]">
       <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
         <h2 className="cond rv text-[clamp(64px,12vw,200px)] leading-[.9] uppercase">Empty <span className="text-gold">/</span> open.</h2>
         <p className="rv max-w-[32ch] text-[17px] text-muted-foreground">Drag to build it. That's the job: you bring the place and the idea, we make it look like this.</p>
       </div>
-      <div className="rv relative overflow-hidden rounded-[6px] aspect-[4/5] sm:aspect-[16/8] bg-ink select-none">
+      <div className="rv relative overflow-hidden rounded-[6px] aspect-[4/5] sm:aspect-[16/8] bg-ink select-none touch-pan-y" onPointerDown={drag} onPointerMove={(e) => { if (e.buttons) drag(e); }}>
         <img src={`${base}open.webp`} alt="The finished, lit film set" className="absolute inset-0 w-full h-full object-cover" loading="lazy" width={1600} height={900} />
         <img src={`${base}empty.webp`} alt="The same space, empty" className="absolute inset-0 w-full h-full object-cover" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} loading="lazy" width={1600} height={900} />
-        <div className="absolute top-0 bottom-0 w-[2px] bg-gold pointer-events-none" style={{ left: `${pos}%` }} aria-hidden="true">
-          <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 w-12 h-12 rounded-full bg-gold text-ink grid place-items-center font-mono text-[12px]">⇆</span>
-        </div>
         <span className="absolute left-4 top-4 font-mono text-[11px] tracking-[.18em] text-white/90 bg-black/40 px-2 py-1 rounded" aria-hidden="true">EMPTY</span>
         <span className="absolute right-4 top-4 font-mono text-[11px] tracking-[.18em] text-ink bg-gold px-2 py-1 rounded" aria-hidden="true">OPEN</span>
-        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-label="Drag to compare the empty space with the finished set" className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+        <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.target.value))} aria-label="Drag to compare the empty space with the finished set" className="peer absolute inset-0 w-full h-full opacity-0 cursor-ew-resize" />
+        <div className="absolute top-0 bottom-0 w-[2px] bg-gold pointer-events-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white" style={{ left: `${pos}%` }} aria-hidden="true">
+          <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-1/2 w-12 h-12 rounded-full bg-gold text-ink grid place-items-center font-mono text-[12px]">⇆</span>
+        </div>
       </div>
       <p className="mt-3 text-[12px] text-muted-foreground">{film === "ai" ? "Illustration made with AI for this site, not a client job." : "Stock footage edited by WDG, not a client job."}</p>
     </section>
@@ -122,7 +125,7 @@ export function EmptyOpen() {
 export function FirstLook() {
   const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} data-drone="First look" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[8vh] pb-[14vh]">
+    <section ref={ref} id="contact" data-drone="First look" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[8vh] pb-[14vh]">
       <div className="border-t border-ink/15 pt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
         <h2 className="cond rv text-[clamp(64px,11vw,184px)] leading-[.9] uppercase">Get your first look.</h2>
         <div className="rv">

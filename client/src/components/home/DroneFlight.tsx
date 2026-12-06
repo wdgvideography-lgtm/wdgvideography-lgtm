@@ -51,7 +51,7 @@ export default function DroneFlight() {
     let raf = 0, x = 0.5, lastX = 0.5, tilt = 0, shownLabel = "";
     const tick = (t: number) => {
       raf = requestAnimationFrame(tick);
-      const film = document.getElementById("film");
+      const film = document.getElementById("home");
       const contact = document.getElementById("contact");
       const r = rig.current;
       if (!film || !contact || !r) return;
@@ -63,7 +63,7 @@ export default function DroneFlight() {
       if (!on) return;
 
       // Which labelled section is under the drone, and how far through it are we?
-      const secs = Array.from(document.querySelectorAll<HTMLElement>("main [data-drone]")).filter((s) => s.id !== "film");
+      const secs = Array.from(document.querySelectorAll<HTMLElement>("main [data-drone]")).filter((s) => s.id !== "home");
       let idx = -1, p = 0;
       secs.forEach((s, i) => {
         const b = s.getBoundingClientRect();
@@ -102,7 +102,7 @@ export default function DroneFlight() {
           <div className="rounded-[6px] overflow-hidden shadow-[0_10px_24px_-8px_rgba(0,0,0,.45)] text-[10px] sm:text-[11px] font-mono">
             <div className="h-[9px] drone-clap" />
             <div className="bg-[#1d1a16] text-white px-2.5 py-1.5 flex gap-2 whitespace-nowrap">
-              <span ref={num} className="text-gold">SC.01</span><span ref={slate} className="uppercase tracking-[.08em]">Who we are</span>
+              <span ref={num} className="text-gold">SC.01</span><span ref={slate} className="uppercase tracking-[.08em]">Pick a job</span>
             </div>
           </div>
         </div>

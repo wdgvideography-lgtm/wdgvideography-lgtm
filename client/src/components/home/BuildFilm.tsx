@@ -11,7 +11,7 @@ import { FILMS, frameUrl, setFilm, showCompare, useFilm, type FilmKey } from "./
 const CHAPTERS = [
   { from: -1, to: 0.17, n: "01", lines: ["Nothing", "here. Yet."], body: "Every business starts as an empty room and a good idea." },
   { from: 0.22, to: 0.5, n: "02", lines: ["We build", "the lot."], body: "The system that runs it, the film that sells it, the website that books it." },
-  { from: 0.55, to: 0.8, n: "03", lines: ["Lights.", "Camera."], body: "Shot, lit and graded by us. No agency, no middlemen, one invoice." },
+  { from: 0.55, to: 0.8, n: "03", lines: ["Lights.", "Camera."], body: "Your shoot, lit and graded by us. No agency, no middlemen, one invoice." },
   { from: 0.85, to: 2, n: "04", lines: ["One studio.", "All of it here."], body: "", cta: true },
 ];
 const WHATSAPP = "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20video%20or%20a%20website%20for%20my%20business.";
@@ -34,7 +34,7 @@ function Closing({ dark = true }: { dark?: boolean }) {
     <div className="flex flex-wrap items-center gap-3 mt-7">
       <a href="/get-a-quote" className="pill gold">Get my price</a>
       <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`pill ghost ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>WhatsApp Will</a>
-      <p className={`w-full text-[13px] mt-1 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Systems from £1,500</p>
+      <p className={`w-full text-[13px] mt-1 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Photos from £15 an image</p>
     </div>
   );
 }
@@ -54,36 +54,67 @@ export default function BuildFilm() {
     const ctx = cv.getContext("2d");
     if (!ctx) return;
 
-    let set: "d" | "m" = window.innerWidth / window.innerHeight < 0.8 ? "m" : "d";
+    const pickSet = (): "d" | "m" => (window.innerWidth / window.innerHeight < 0.8 ? "m" : "d");
+    const progress = () => {
+      const r = el.getBoundingClientRect();
+      return reduced ? 1 : clamp(-r.top / (r.height - window.innerHeight));
+    };
+    let set = pickSet();
     let imgs: (HTMLImageElement | null)[] = [];
     let token = 0;
     let drawn = -1;
+    let shown = progress(); // start where the visitor already is (mid-page loads, film switches)
+    let raf = 0, visible = false, lastCh = -1, idleId = 0;
     const count = () => FILMS[film][set];
+    const kick = () => { if (!raf && (visible || reduced)) raf = requestAnimationFrame(tick); };
 
     const load = () => {
       const my = ++token;
       const n = count();
-      imgs = new Array(n).fill(null);
-      // Reduced motion needs only the finished frame. Otherwise frame 0 first (the poster), then the rest in order.
-      const want = reduced ? [n - 1] : Array.from({ length: n }, (_, i) => i);
+      const fresh: (HTMLImageElement | null)[] = new Array(n).fill(null);
+      let swapped = false;
+      const here = Math.round(shown * (n - 1));
+      // Reduced motion: only the finished frame. Otherwise the frame under the visitor first, then every
+      // other frame outwards from it (so scrubbing works early), then the gaps.
+      let want: number[];
+      if (reduced) want = [n - 1];
+      else {
+        const order: number[] = [];
+        for (let d = 0; d < n; d++) { if (here - d >= 0) order.push(here - d); if (d && here + d < n) order.push(here + d); }
+        want = [...order.filter((i) => i % 2 === here % 2), ...order.filter((i) => i % 2 !== here % 2)];
+      }
       let q = 0;
       const next = () => {
         if (my !== token || q >= want.length) return;
         const i = want[q++];
         const im = new Image();
         im.decoding = "async";
-        im.onload = () => { if (my === token) { imgs[i] = im; drawn = -2; } next(); };
+        im.onload = () => {
+          if (my !== token) return;
+          fresh[i] = im;
+          // Keep showing the old film until the new one has a frame to show, so nothing goes blank.
+          if (!swapped) { swapped = true; imgs = fresh; }
+          drawn = -2;
+          kick();
+          next();
+        };
         im.onerror = next;
         im.src = frameUrl(film, set, i);
       };
-      for (let c = 0; c < 4; c++) next();
+      next(); // the frame under the visitor straight away
+      const rest = () => { if (my === token) for (let c = 0; c < 3; c++) next(); };
+      // The rest wait until the page has loaded and the browser is idle.
+      const start = () => {
+        const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) idleId = ric(rest, { timeout: 1500 }); else window.setTimeout(rest, 200);
+      };
+      if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
     };
 
     const size = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      cv.width = Math.round(cv.clientWidth * dpr);
-      cv.height = Math.round(cv.clientHeight * dpr);
-      drawn = -2;
+      const w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; drawn = -2; }
     };
 
     const nearest = (i: number) => {
@@ -104,35 +135,36 @@ export default function BuildFilm() {
       return true;
     };
 
-    size();
-    load();
-    const onResize = () => {
-      const s: "d" | "m" = window.innerWidth / window.innerHeight < 0.8 ? "m" : "d";
-      size();
-      if (s !== set) { set = s; load(); }
-    };
-    window.addEventListener("resize", onResize);
-
-    let shown = 0, raf = 0, visible = false, lastCh = -1;
-    const tick = () => {
+    function tick() {
       raf = 0;
-      const r = el.getBoundingClientRect();
-      const target = reduced ? 1 : clamp(-r.top / (r.height - window.innerHeight));
+      const target = progress();
       shown += (target - shown) * (reduced ? 1 : 0.12);
       if (Math.abs(target - shown) < 0.0005) shown = target;
-      const n = count();
+      const n = imgs.length || count();
       const i = Math.round(shown * (n - 1));
       if (i !== drawn && draw(i)) drawn = i;
       if (bar.current) bar.current.style.transform = `scaleY(${shown})`;
       const ch = CHAPTERS.findIndex((c) => shown >= c.from && shown < c.to);
-      if (ch !== lastCh) { lastCh = ch; setChapter(ch); }
+      if (ch !== -1 && ch !== lastCh) { lastCh = ch; setChapter(ch); }
+      const r = el!.getBoundingClientRect();
       claimDarkNav("build", r.top <= 40 && r.bottom >= 80);
-      if (visible) raf = requestAnimationFrame(tick);
+      // Keep animating only while easing towards the scroll position or waiting for a frame.
+      if (visible && (shown !== target || drawn !== i)) raf = requestAnimationFrame(tick);
+    }
+
+    size();
+    load();
+    const onResize = () => {
+      size();
+      const s2 = pickSet();
+      if (s2 !== set) { set = s2; load(); }
+      kick();
     };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("scroll", kick, { passive: true });
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !raf) raf = requestAnimationFrame(tick);
-      if (!visible) claimDarkNav("build", false);
+      if (visible) kick(); else claimDarkNav("build", false);
     });
     io.observe(el);
 
@@ -140,7 +172,10 @@ export default function BuildFilm() {
       token++;
       io.disconnect();
       cancelAnimationFrame(raf);
+      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+      if (idleId && cic) cic(idleId);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", kick);
       claimDarkNav("build", false);
     };
   }, [film, reduced]);
@@ -154,7 +189,7 @@ export default function BuildFilm() {
         <canvas ref={canvas} className="absolute inset-0 w-full h-full" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/30" aria-hidden="true" />
         <div ref={bar} hidden />
-        <div className="absolute inset-x-0 bottom-0 px-5 sm:px-10 lg:px-14 pb-[9vh] bf-static">
+        <div className="absolute inset-x-0 bottom-0 px-5 sm:px-10 lg:px-14 pb-[9vh]">
           <p className="mono-tag text-gold mb-3">WDG VIDEOGRAPHY · CHELTENHAM</p>
           <Headline lines={CHAPTERS[3].lines} label="One studio. All of it here." />
           <Closing />
@@ -185,11 +220,13 @@ export default function BuildFilm() {
             <p className="font-mono text-[12px] tracking-[.2em] text-gold mb-3">{c.n} / 04</p>
             <Headline lines={c.lines} label={c.lines.join(" ")} />
             {c.body && <p className="bf-body text-white/85 text-[16px] sm:text-[19px] mt-4 max-w-[44ch]">{c.body}</p>}
-            {c.cta && <div className={`bf-body ${chapter === i ? "pointer-events-auto" : "pointer-events-none"}`} inert={chapter !== i ? true : undefined}><Closing /></div>}
+            {c.cta && <div className={`bf-body ${chapter === i ? "pointer-events-auto" : "pointer-events-none"}`} inert={chapter !== i}><Closing /></div>}
           </div>
         ))}
 
-        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter <= 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO BUILD</div>
+        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO BUILD</div>
+
+        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none">{FILMS[film].credit}</p>
 
         {compare && (
           <div className="absolute top-[110px] sm:top-[120px] left-1/2 -translate-x-1/2 flex gap-1 p-1 rounded-full bg-black/60 backdrop-blur text-[12px] pointer-events-auto z-10" role="group" aria-label="Compare hero films">
