@@ -1,12 +1,12 @@
 /**
  * BuildFilm — the homepage hero. An empty space is built, frame by frame as you scroll,
- * into a lit film set, with huge condensed headlines over it ("NOTHING HERE. YET." → "ONE STUDIO. ALL OF IT HERE.").
+ * into a lit set on location, with huge condensed headlines over it ("NOTHING HERE. YET." → "ONE STUDIO. ALL OF IT HERE.").
  * Frames are drawn on a canvas (scrubbing a <video> stutters); landscape frames on wide screens, portrait on phones.
  * Reduced motion: the finished frame and the closing headline, no scrubbing.
  */
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
-import { FILMS, frameUrl, setFilm, showCompare, useFilm, type FilmKey } from "./buildFilm";
+import { FILM, frameUrl } from "./buildFilm";
 
 const CHAPTERS = [
   { from: -1, to: 0.17, n: "01", lines: ["Nothing", "here. Yet."], body: "Every business starts as an empty room and a good idea." },
@@ -34,7 +34,7 @@ function Closing({ dark = true }: { dark?: boolean }) {
     <div className="flex flex-wrap items-center gap-3 mt-7">
       <a href="/get-a-quote" className="pill gold">Get my price</a>
       <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`pill ghost ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>WhatsApp Will</a>
-      <p className={`w-full text-[13px] mt-1 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Photos from £15 an image</p>
+      <p className={`w-full text-[13px] mt-1 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Systems from £1,500</p>
     </div>
   );
 }
@@ -43,10 +43,8 @@ export default function BuildFilm() {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const film = useFilm();
   const [chapter, setChapter] = useState(0);
   const [reduced] = useState(() => prefersReducedMotion());
-  const [compare] = useState(showCompare);
 
   useEffect(() => {
     const el = section.current, cv = canvas.current;
@@ -63,9 +61,9 @@ export default function BuildFilm() {
     let imgs: (HTMLImageElement | null)[] = [];
     let token = 0;
     let drawn = -1;
-    let shown = progress(); // start where the visitor already is (mid-page loads, film switches)
+    let shown = progress(); // start where the visitor already is (mid-page loads)
     let raf = 0, visible = false, lastCh = -1, idleId = 0;
-    const count = () => FILMS[film][set];
+    const count = () => FILM[set];
     const kick = () => { if (!raf && (visible || reduced)) raf = requestAnimationFrame(tick); };
 
     const load = () => {
@@ -92,14 +90,14 @@ export default function BuildFilm() {
         im.onload = () => {
           if (my !== token) return;
           fresh[i] = im;
-          // Keep showing the old film until the new one has a frame to show, so nothing goes blank.
+          // Keep showing the old frame set (e.g. before a rotation) until the new one has a frame, so nothing goes blank.
           if (!swapped) { swapped = true; imgs = fresh; }
           drawn = -2;
           kick();
           next();
         };
         im.onerror = next;
-        im.src = frameUrl(film, set, i);
+        im.src = frameUrl(set, i);
       };
       next(); // the frame under the visitor straight away
       const rest = () => { if (my === token) for (let c = 0; c < 3; c++) next(); };
@@ -178,7 +176,7 @@ export default function BuildFilm() {
       window.removeEventListener("scroll", kick);
       claimDarkNav("build", false);
     };
-  }, [film, reduced]);
+  }, [reduced]);
 
   const h1 = <h1 className="sr-only">WDG Videography, Cheltenham: business systems, video, photography, social media and websites from one studio</h1>;
 
@@ -199,7 +197,7 @@ export default function BuildFilm() {
   }
 
   return (
-    <section ref={section} id="home" className="relative bg-ink" style={{ height: "620vh" }} aria-label="Introduction: watch an empty space become a film set">
+    <section ref={section} id="home" className="relative bg-ink" style={{ height: "620vh" }} aria-label="Introduction">
       {h1}
       <div className="sticky top-0 h-[100svh] overflow-hidden text-white">
         <canvas ref={canvas} className="absolute inset-0 w-full h-full" aria-hidden="true" />
@@ -226,15 +224,8 @@ export default function BuildFilm() {
 
         <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO BUILD</div>
 
-        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none">{FILMS[film].credit}</p>
+        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none">{FILM.credit}</p>
 
-        {compare && (
-          <div className="absolute top-[110px] sm:top-[120px] left-1/2 -translate-x-1/2 flex gap-1 p-1 rounded-full bg-black/60 backdrop-blur text-[12px] pointer-events-auto z-10" role="group" aria-label="Compare hero films">
-            {(Object.keys(FILMS) as FilmKey[]).map((k) => (
-              <button key={k} type="button" onClick={() => setFilm(k)} aria-pressed={film === k} className={`px-3 py-1.5 rounded-full ${film === k ? "bg-gold text-ink" : "text-white/85"}`}>{FILMS[k].label}</button>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

@@ -35,8 +35,8 @@ const TIMELINES = [
 ];
 
 const BUDGETS = [
-  { value: "2k", label: "Starting at £2,000" },
-  { value: "2-5k", label: "£2,000 – £5,000" },
+  { value: "2k", label: "Starting at £1,500" },
+  { value: "2-5k", label: "£1,500 – £5,000" },
   { value: "5-10k", label: "£5,000 – £10,000" },
   { value: "10k+", label: "£10,000+" },
   { value: "unsure", label: "Not sure — guide me" },
