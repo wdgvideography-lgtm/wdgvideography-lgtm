@@ -9,8 +9,8 @@ import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
 import { FILM, frameUrl } from "./buildFilm";
 
 const CHAPTERS = [
-  { from: -1, to: 0.19, n: "01", lines: ["Your place.", "Your story."], body: "Dawn over the fields and the high street, filmed the way your customers see it." },
-  { from: 0.23, to: 0.44, n: "02", lines: ["From", "the air."], body: "Drone footage of the land, the farm and the town around you." },
+  { from: -1, to: 0.15, n: "01", lines: ["Your place.", "Your story."], body: "Your place at dawn, filmed the way your customers see it." },
+  { from: 0.17, to: 0.44, n: "02", lines: ["From", "the air."], body: "Drone footage of the land, the farm and the town around you." },
   { from: 0.48, to: 0.64, n: "03", lines: ["Up", "close."], body: "Lens, light and the small details that make people want it." },
   { from: 0.69, to: 2, n: "04", lines: ["One studio.", "All of it here."], body: "Then the website that books it and the system that runs it.", cta: true },
 ];
@@ -195,6 +195,7 @@ export default function BuildFilm() {
           <Headline lines={CHAPTERS[3].lines} label="One studio. All of it here." />
           <Closing />
         </div>
+        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55">{FILM.credit}</p>
       </section>
     );
   }
@@ -227,7 +228,7 @@ export default function BuildFilm() {
 
         <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO PLAY</div>
 
-        <p className={`${chapter === 0 ? "hidden sm:block" : ""} absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none`}>{FILM.credit}</p>
+        <p className={`${chapter === 0 ? "bottom-9" : "bottom-3"} sm:bottom-3 absolute right-6 sm:right-10 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none`}>{FILM.credit}</p>
 
       </div>
     </section>
