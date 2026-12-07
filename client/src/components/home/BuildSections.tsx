@@ -20,7 +20,7 @@ export function PickAJob() {
     <section ref={ref} id="services" data-drone="Pick a job" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[14vh] pb-[12vh]">
       <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
         <h2 className="cond rv text-[clamp(64px,12vw,200px)] leading-[.9] uppercase">Pick a job.</h2>
-        <p className="rv max-w-[34ch] text-[17px] text-muted-foreground">Or pick all four. One studio does the lot, so your film, photos, website and system all look like they belong together.</p>
+        <p className="rv max-w-[34ch] text-[17px] text-muted-foreground">Or pick all four, so your film, photos, website and system all look like they belong together.</p>
       </div>
       <ol className="grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-4 border border-ink/15">
         {JOBS.map((j, i) => (
@@ -40,12 +40,12 @@ export function PickAJob() {
   );
 }
 
-/** Numbers here must stay true: prices from the price list, and the three live client sites named on the Websites section. */
+/** Numbers here must stay true: starting prices from the price list. */
 const STATS = [
   { to: 800, pre: "£", label: "Websites from" },
   { to: 450, pre: "£", label: "Brand films from" },
-  { to: 3, pre: "", label: "Client sites live: The Longhorn, AMC Transport, VC Estate Planning" },
-  { to: 1, pre: "", label: "Studio, and one invoice, for the lot" },
+  { to: 1500, pre: "£", label: "Business systems from" },
+  { to: 15, pre: "£", label: "Product photos from, per image" },
 ];
 
 function Count({ to, pre }: { to: number; pre: string }) {
@@ -76,7 +76,7 @@ function Count({ to, pre }: { to: number; pre: string }) {
 export function ProofBand() {
   const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="about" data-drone="Why one studio" className="bg-ink text-white px-5 sm:px-10 lg:px-14 py-[14vh] grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+    <section ref={ref} id="about" data-drone="Starting prices" className="bg-ink text-white px-5 sm:px-10 lg:px-14 py-[14vh] grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-end">
       <h2 className="cond rv text-[clamp(48px,7.4vw,124px)] leading-[.9] uppercase">
         You watched it go up.<br /><span className="text-gold">Your customers only see the finish.</span>
       </h2>

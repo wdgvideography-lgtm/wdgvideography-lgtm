@@ -1,6 +1,6 @@
 /**
  * BuildFilm — the homepage hero. A film played frame by frame as you scroll (high street at dawn → from the air →
- * up close → screen to street), with huge condensed headlines over it ("YOUR PLACE. YOUR STORY." → "ONE STUDIO. ALL OF IT HERE.").
+ * up close → screen to street), with huge condensed headlines over it ("YOUR PLACE. YOUR STORY." → "FILM. WEBSITES. SYSTEMS.").
  * Frames are drawn on a canvas (scrubbing a <video> stutters); landscape frames on wide screens, portrait on phones.
  * Reduced motion: the finished frame and the closing headline, no scrubbing.
  */
@@ -12,7 +12,7 @@ const CHAPTERS = [
   { from: -1, to: 0.15, n: "01", lines: ["Your place.", "Your story."], body: "Your place at dawn, filmed the way your customers see it." },
   { from: 0.17, to: 0.44, n: "02", lines: ["From", "the air."], body: "Drone footage of the land, the farm and the town around you." },
   { from: 0.48, to: 0.64, n: "03", lines: ["Up", "close."], body: "Lens, light and the small details that make people want it." },
-  { from: 0.69, to: 2, n: "04", lines: ["One studio.", "All of it here."], body: "Then the website that books it and the system that runs it.", cta: true },
+  { from: 0.69, to: 2, n: "04", lines: ["Film. Websites.", "Systems."], body: "The film that sells it, the website that books it and the system that runs it.", cta: true },
 ];
 const WHATSAPP = "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20video%20or%20a%20website%20for%20my%20business.";
 
@@ -182,7 +182,7 @@ export default function BuildFilm() {
     };
   }, [reduced]);
 
-  const h1 = <h1 className="sr-only">WDG Videography, Cheltenham: business systems, video, photography, social media and websites from one studio</h1>;
+  const h1 = <h1 className="sr-only">WDG Videography, Cheltenham: business systems, video, photography, social media and websites</h1>;
 
   if (reduced) {
     return (
@@ -193,7 +193,7 @@ export default function BuildFilm() {
         <div ref={bar} hidden />
         <div className="absolute inset-x-0 bottom-0 px-5 sm:px-10 lg:px-14 pb-[9vh]">
           <p className="mono-tag text-gold mb-3">WDG VIDEOGRAPHY · CHELTENHAM</p>
-          <Headline lines={CHAPTERS[3].lines} label="One studio. All of it here." />
+          <Headline lines={CHAPTERS[3].lines} label="Film. Websites. Systems." />
           <Closing />
         </div>
         <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55">{FILM.credit}</p>
