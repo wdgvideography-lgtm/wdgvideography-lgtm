@@ -24,7 +24,7 @@ const RELATED = `<section><h2>Also from WDG</h2><ul>
 <li><a href="https://wdg-farm-dash.com">WDG Farm Dash</a> — farm management app from WDG Agriculture</li></ul></section>`;
 
 const SUMMARY = `<h1>WDG Videography — one Cheltenham studio for business systems, video, photography and websites</h1>
-<p>One studio for everything your business needs: custom systems to run it, video and photography for your social media and website, and the website itself. No juggling a developer, a photographer, a videographer and a web designer. WDG Videography works with businesses in Cheltenham, Gloucestershire and across England.</p>
+<p>Everything your business needs: custom systems to run it, video and photography for your social media and website, and the website itself. No juggling a developer, a photographer, a videographer and a web designer. WDG Videography works with businesses in Cheltenham, Gloucestershire and across England.</p>
 <h2>What WDG does</h2>${servicePages.map((p) => `<h3><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></h3><p>${esc(p.intro)}</p>`).join("")}${NAV}`;
 
 const wrap = (inner) => `<div id="root"><main>${inner}${CONTACT}${RELATED}</main></div>`;
