@@ -16,7 +16,7 @@ const CONTACT = `<section><h2>Contact WDG Videography</h2><p>Based in Cheltenham
 <ul><li>Phone: <a href="tel:+447584065559">+44 7584 065559</a></li><li>Email: <a href="mailto:will@wdgvideography.com">will@wdgvideography.com</a></li><li><a href="${SITE}/contact">Book a free consultation</a></li></ul></section>`;
 
 const from = (v) => (/^£/.test(v) ? ` — from ${esc(v)}` : "");
-const NAV = `<nav aria-label="Services"><ul>${servicePages.map((p) => `<li><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></li>`).join("")}<li><a href="${SITE}/app-development">Custom app development — from £1,500</a></li><li><a href="${SITE}/restaurant-package">Restaurant Package — from £399 a month</a></li><li><a href="${SITE}/portfolio">Portfolio</a></li></ul></nav>`;
+const NAV = `<nav aria-label="Services"><ul>${servicePages.map((p) => `<li><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></li>`).join("")}<li><a href="${SITE}/app-development">Custom app development — from £1,500</a></li><li><a href="${SITE}/restaurant-package">Restaurant Package — from £495 a month</a></li><li><a href="${SITE}/portfolio">Portfolio</a></li></ul></nav>`;
 
 const RELATED = `<section><h2>Also from WDG</h2><ul>
 <li><a href="https://wdg-agriculture.co.uk">WDG Agriculture</a> — drone surveys for farms, construction and inspection in Gloucestershire</li>
@@ -54,9 +54,9 @@ const routes = {
     body: wrap(`<h1>Custom app development</h1><p>WDG designs and builds custom business apps and AI software — farm management, restaurant operations, booking tools, client portals and automation — from £1,500. Apps WDG has built and runs include <a href="https://www.miseteam.com">Mise Team</a> for restaurants and <a href="https://wdg-farm-dash.com">WDG Farm Dash</a> for farms.</p>${NAV}`),
   },
   "restaurant-package": {
-    title: "Restaurant Package — System, Website & Monthly Content from £399 | WDG Videography",
-    desc: "One monthly fee for independent restaurants and pubs in Cheltenham and Gloucestershire: Mise Team to run the restaurant, a website, and a monthly shoot with Reels and drone footage. From £399 a month.",
-    body: wrap(`<h1>The Restaurant Package</h1><p>The system to run your restaurant, a website that takes bookings, and a fresh month of Reels and drone footage, for one monthly fee.</p><h2>Packages</h2><ul><li><strong>Content — £399 a month</strong>: monthly shoot day, 15 Reels, drone stills and clips</li><li><strong>Restaurant Package — £649 a month</strong>: <a href="https://www.miseteam.com">Mise Team</a> Full plan, website (the £800 build free on a 12-month term), monthly shoot day, 25 Reels, drone stills and clips</li><li><strong>Group — quoted</strong>: the Restaurant Package at every site, with Mise multi-site discounts</li></ul><p>Bought separately: £929 a month plus £800 upfront. No VAT is charged.</p>${NAV}`),
+    title: "Restaurant Package — System, Website & Monthly Content from £495 | WDG Videography",
+    desc: "One monthly fee for independent restaurants and pubs in Cheltenham and Gloucestershire: Mise Team to run the restaurant, a website, and a monthly shoot with Reels and drone footage. From £495 a month.",
+    body: wrap(`<h1>The Restaurant Package</h1><p>The system to run your restaurant, a website that takes bookings, and a fresh month of Reels and drone footage, for one monthly fee.</p><h2>Packages</h2><ul><li><strong>Content — £495 a month</strong>: monthly shoot day, 10 Reels, drone stills and clips</li><li><strong>Restaurant Package — £795 a month</strong>: <a href="https://www.miseteam.com">Mise Team</a> Full plan, website (the £800 build free on a 12-month term), monthly shoot day, 12 Reels, drone stills and clips</li><li><strong>Group — quoted</strong>: the Restaurant Package at every site, with Mise multi-site discounts</li></ul><p>Bought separately: £929 a month plus £800 upfront. No VAT is charged.</p>${NAV}`),
   },
   contact: {
     title: "Contact Us — Book a Consultation | WDG Videography",

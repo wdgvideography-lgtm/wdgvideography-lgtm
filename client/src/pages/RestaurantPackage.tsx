@@ -39,7 +39,7 @@ function Bundle() {
       ))}
       <div className="rv flex flex-wrap items-baseline justify-between gap-4 pt-8">
         <p className="text-muted-foreground text-[15px]">At standard prices: <span className="line-through">£929 a month plus £800 upfront</span></p>
-        <p className="font-display text-[clamp(30px,3.4vw,52px)] leading-none">Restaurant Package: <span className="text-gold">£649 a month</span></p>
+        <p className="font-display text-[clamp(30px,3.4vw,52px)] leading-none">Restaurant Package: <span className="text-gold">£795 a month</span></p>
       </div>
     </section>
   );
@@ -50,8 +50,8 @@ export default function RestaurantPackage() {
   return (
     <>
       <SEO
-        title="Restaurant Package — System, Website & Monthly Content from £399"
-        description="One monthly fee for independent restaurants and pubs in Cheltenham and Gloucestershire: Mise Team to run the restaurant, a website, and a monthly shoot with Reels and drone footage. From £399 a month."
+        title="Restaurant Package — System, Website & Monthly Content from £495"
+        description="One monthly fee for independent restaurants and pubs in Cheltenham and Gloucestershire: Mise Team to run the restaurant, a website, and a monthly shoot with Reels and drone footage. From £495 a month."
         keywords="restaurant marketing Cheltenham, pub social media content Gloucestershire, restaurant website and video package, restaurant reels Cotswolds, restaurant management software UK"
         canonicalUrl={url}
         ogImage={`${BASE}/media/dining.jpg`}
@@ -64,7 +64,7 @@ export default function RestaurantPackage() {
             title={<>Run it, show it, <i>fill it</i>.</>}
             lead="The system to run your restaurant, a website that takes bookings, and a fresh month of Reels and drone footage, for one monthly fee. Built by someone who runs a bar and grill every week."
             video="/media/longhorn-grill.mp4" poster="/media/longhorn-grill.jpg" imageAlt="Steaks on the grill at a Cheltenham bar and grill"
-            from="£399/month"
+            from="£495/month"
             primary={{ label: "See the packages", href: "#prices" }}
             secondary={{ label: "What's included", href: "#what-you-get" }}
           />
@@ -77,8 +77,8 @@ export default function RestaurantPackage() {
               intro="Prices are what you pay. No VAT is added."
               cta="Enquire"
               rows={[
-                { name: "Content", price: "£399/mo", href: "/contact?service=restaurant-content", features: ["Monthly shoot day", "15 Reels a month", "Drone stills and clips", "Edited for Instagram, TikTok and Facebook"] },
-                { name: "Restaurant Package", price: "£649/mo", href: "/contact?service=restaurant-package", note: "RECOMMENDED", features: ["Mise Team Full plan", "Website, with the £800 build free on a 12-month term", "Monthly shoot day", "25 Reels a month", "Drone stills and clips"] },
+                { name: "Content", price: "£495/mo", href: "/contact?service=restaurant-content", features: ["Monthly shoot day", "10 Reels a month", "Drone stills and clips", "Edited for Instagram, TikTok and Facebook"] },
+                { name: "Restaurant Package", price: "£795/mo", href: "/contact?service=restaurant-package", note: "RECOMMENDED", features: ["Mise Team Full plan", "Website, with the £800 build free on a 12-month term", "Monthly shoot day", "12 Reels a month", "Drone stills and clips"] },
                 { name: "Group", price: "Quoted", href: "/contact?service=restaurant-group", features: ["The Restaurant Package at every site", "Mise multi-site discounts: 10% from 3 sites, 15% from 6", "One shoot plan across the group"] },
               ]} />
           </ErrorBoundary>

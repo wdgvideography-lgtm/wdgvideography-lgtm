@@ -58,8 +58,8 @@ export const appRouter = router({
           "product-photography": "Product Photography (From £15/image)",
           "product-videography": "Product Videography (From £50)",
           "app-development": "Custom App Development",
-          "restaurant-content": "Restaurant Content (£399/month)",
-          "restaurant-package": "Restaurant Package (£649/month)",
+          "restaurant-content": "Restaurant Content (£495/month)",
+          "restaurant-package": "Restaurant Package (£795/month)",
           "restaurant-group": "Restaurant Package for a group (quoted)",
         };
 
