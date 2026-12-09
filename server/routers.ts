@@ -38,6 +38,9 @@ export const appRouter = router({
             "product-photography",
             "product-videography",
             "app-development",
+            "restaurant-content",
+            "restaurant-package",
+            "restaurant-group",
           ]),
           message: z.string().min(10, "Message must be at least 10 characters").max(5000).trim(),
         })
@@ -53,8 +56,11 @@ export const appRouter = router({
           "business-growth": "Business Growth Service (From £650)",
           "bespoke-project": "Bespoke Project (From £1,200)",
           "product-photography": "Product Photography (From £15/image)",
-          "product-videography": "Product Videography (From £100)",
+          "product-videography": "Product Videography (From £50)",
           "app-development": "Custom App Development",
+          "restaurant-content": "Restaurant Content (£399/month)",
+          "restaurant-package": "Restaurant Package (£649/month)",
+          "restaurant-group": "Restaurant Package for a group (quoted)",
         };
 
         const serviceLabel = serviceLabels[input.service] || input.service;

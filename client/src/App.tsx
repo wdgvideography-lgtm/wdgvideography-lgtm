@@ -10,6 +10,7 @@ import Contact from "./pages/Contact";
 import Privacy from "./pages/Privacy";
 import Portfolio from "./pages/Portfolio";
 import AppDevelopment from "./pages/AppDevelopment";
+import RestaurantPackage from "./pages/RestaurantPackage";
 import ServicePage from "./pages/ServicePage";
 import GetAQuote from "./pages/GetAQuote";
 import { servicePages } from "./data/servicePages";
@@ -23,6 +24,7 @@ function Router() {
       <Route path={"/privacy"} component={Privacy} />
       <Route path={"/portfolio"} component={Portfolio} />
       <Route path={"/app-development"} component={AppDevelopment} />
+      <Route path={"/restaurant-package"} component={RestaurantPackage} />
       {servicePages.map((p) => (
         <Route key={p.slug} path={`/${p.slug}`}>{() => <ServicePage slug={p.slug} />}</Route>
       ))}
