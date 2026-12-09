@@ -29,6 +29,8 @@ interface Treatment {
   statementEyebrow: string;
   statement: string;
   proof: ReactNode;
+  /** Optional second hero button, e.g. a direct WhatsApp line for pages that paid ads land on. */
+  secondary?: { label: string; href: string };
 }
 
 interface RefImage { src: string; alt: string; credit: string; href: string; span: string }
@@ -90,6 +92,8 @@ const TREATMENTS: Record<string, Treatment> = {
     statementEyebrow: "01 — Why us",
     statement: "Most web designers hand you a template and a stock-photo library. We design the site, then {shoot the photography and film} that fill it, so it looks like your business and nobody else's.",
     proof: <Websites />,
+    // Ad visitors were leaving this page within seconds: give them the quickest way to ask a price.
+    secondary: { label: "WhatsApp Will", href: "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20a%20website%20for%20my%20business." },
   },
   "product-photography": {
     title: <>Products that look <i>worth it</i>.</>,
@@ -163,7 +167,7 @@ export default function ServicePage({ slug }: { slug: string }) {
           video={t?.video} poster={t?.poster} image={t?.image ?? page.image} imageAlt={page.imageAlt} imagePosition={t?.imagePosition}
           from={page.priceFrom !== "Custom" ? page.priceFrom : undefined}
           primary={{ label: "Get an instant price", href: `/get-a-quote#${QUOTE_FLOW[page.slug] ?? ""}` }}
-          secondary={{ label: "See prices", href: "#prices" }}
+          secondary={t?.secondary ?? { label: "See prices", href: "#prices" }}
         />
         {/* The visible H1 is the headline; this keeps the long-tail phrase for search without a second heading on screen. */}
         <p className="sr-only">{page.h1}</p>
