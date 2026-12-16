@@ -83,7 +83,7 @@ const TREATMENTS: Record<string, Treatment> = {
     title: <>Content people <i>actually</i> watch.</>,
     video: "/media/club-one.mp4", poster: "/media/club-one.jpg",
     statementEyebrow: "01 — How it works",
-    statement: "We plan, film, edit and post, then look at the numbers and do more of {what worked}. One studio, one monthly price, no handing files between suppliers.",
+    statement: "We plan, film, edit and post, then look at the numbers and do more of {what worked}. One monthly price, no handing files between suppliers.",
     proof: <PhoneFan />,
   },
   "website-design": {

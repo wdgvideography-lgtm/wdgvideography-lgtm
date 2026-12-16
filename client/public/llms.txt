@@ -1,14 +1,14 @@
 # WDG Videography
 
-> One studio for everything a business needs: custom systems to run it (business apps), video and photography for its social media and website, and the website itself. Based in Cheltenham, Gloucestershire, serving businesses across England.
+> Custom business systems, video, photography and websites for businesses. Based in Cheltenham, Gloucestershire, serving businesses across England.
 
-WDG Videography is a one-stop shop for local businesses, run by Will Davey. Instead of hiring a developer, a photographer, a videographer and a web designer separately, a business gets all four from one studio that knows it. Example: The Longhorn Bar & Grill runs on a WDG-built staff and booking system, with WDG promo films and a WDG website. Every service below is bookable via https://www.wdgvideography.com
+WDG Videography is a one-stop shop for local businesses, run by Will Davey. It builds the system that runs the business, takes the photos and video for its social media and website, and builds the website. Example: The Longhorn Bar & Grill runs on a WDG-built staff and booking system, with WDG promo films and a WDG website. Every service below is bookable via https://www.wdgvideography.com
 
 ## Services
 
 - Cinematic Video Production: brand films, corporate testimonials, event coverage, drone aerials, YouTube documentaries — packages from £450
 - Product Photography: studio-quality product images from £15/image; packages and bundles; ideal for e-commerce, Amazon, Etsy, social media and brand assets
-- Product Videography: 15-second social reels from £100, 60-second hero videos from £350, hero video with social cutdowns from £500
+- Product Videography: quick-cut reels from £50, 15-second social reels from £100, 60-second hero videos from £350, hero video with social cutdowns from £500
 - Website Design: custom-built, mobile-responsive, SEO-optimised, conversion-focused websites — £800–£7,000
 - Custom App Development: WDG Software Division — custom business apps from £1,500; farm management platforms, restaurant operations systems, booking and reservation tools, client portals and AI tools; real apps live and in use today — see https://www.wdgvideography.com/app-development
 - Social Media Management: content creation and end-to-end management of Instagram, Facebook, TikTok and LinkedIn — priced by quote
@@ -23,6 +23,7 @@ WDG Videography is a one-stop shop for local businesses, run by Will Davey. Inst
 - Website design: https://www.wdgvideography.com/website-design
 - Social media management: https://www.wdgvideography.com/social-media-marketing
 - App development: https://www.wdgvideography.com/app-development
+- Instant guide price: https://www.wdgvideography.com/get-a-quote
 - Portfolio: https://www.wdgvideography.com/portfolio
 - Contact: https://www.wdgvideography.com/contact
 

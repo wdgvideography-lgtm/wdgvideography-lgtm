@@ -60,6 +60,10 @@ const trpcClient = trpc.createClient({
   ],
 });
 
+// The built HTML carries each page's search tags for crawlers that don't run JavaScript.
+// The app adds its own (components/SEO.tsx), so drop the built-in copies to avoid two of each.
+document.head.querySelectorAll("[data-static-seo]").forEach((el) => el.remove());
+
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>
     <trpc.Provider client={trpcClient} queryClient={queryClient}>

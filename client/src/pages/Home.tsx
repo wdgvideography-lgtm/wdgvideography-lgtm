@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <SEO
         title="Video, Websites & Systems in Cheltenham"
-        description="One Cheltenham studio for your business: systems to run it, video and photos for your socials, and the website that brings customers in. Websites from £800."
+        description="Business systems, video, photography and websites for local businesses, from WDG Videography in Cheltenham, Gloucestershire. Websites from £800."
         keywords="videography Cheltenham, app development Cheltenham, video production Gloucestershire, cinematic video production, brand videos, social media content creation, corporate video, promotional video, marketing agency Cheltenham, website design Cheltenham, digital marketing Gloucestershire, WDG Videography"
         canonicalUrl="https://www.wdgvideography.com/"
       />

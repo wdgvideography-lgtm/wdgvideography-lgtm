@@ -28,7 +28,7 @@ const BUILDS: Build[] = [
     n: "01", name: "WDG Farm Dash", sector: "Agriculture · flagship",
     desc: "A complete farm management platform with role-based portals for owners, agronomists, workers and contractors. Field mapping, crop-health data, livestock records and job planning in one place.",
     bullets: ["Role-based portals: owner, agronomist, worker and demo access", "Interactive field mapping with crop-health overlays", "Livestock records, movements and task allocation", "Mobile-first for use out in the fields"],
-    live: { href: "https://wdg-farm-dash.base44.app", label: "Open Farm Dash" },
+    live: { href: "https://wdg-farm-dash.com", label: "Open Farm Dash" },
     shots: [{ src: "/app-screens/farmdash-home.jpg", alt: "WDG Farm Dash home screen" }],
   },
   {
@@ -142,8 +142,8 @@ export default function AppDevelopment() {
   return (
     <>
       <SEO
-        title="App Development & Custom Software | AI Business Apps"
-        description="WDG designs and builds custom business apps and AI software: farm management, restaurant operations, instant ops authorisation, marketing automation and client portals. Real apps, live and in use, built in Cheltenham."
+        title="App Development Cheltenham — From £1,500"
+        description="Custom business apps and AI tools, designed and built in Cheltenham: restaurant and farm systems, bookings and client portals. From £1,500."
         keywords="app development Cheltenham, custom software Gloucestershire, AI app development UK, business app development, web app development Cheltenham, custom database apps, farm management software, restaurant management app, WDG Videography"
         canonicalUrl="https://www.wdgvideography.com/app-development"
       />
@@ -162,7 +162,7 @@ export default function AppDevelopment() {
             <Statement eyebrow="01 — Why we build" words={words("If your business runs on spreadsheets, WhatsApp threads and memory, you already know the pain. We replace all of it with {one app that looks like you}, usually for a fraction of what a software house would charge.")} />
           </ErrorBoundary>
           <ErrorBoundary silent>
-            <AppsRail id="farm-dash" eyebrow="Flagship · WDG Farm Dash" title={<>One dashboard for the <i>whole farm</i>.</>} intro="Six screens from the live platform, left to right as a farm owner would see them." screens={FARM} cta={{ label: "Open Farm Dash ↗", href: "https://wdg-farm-dash.base44.app" }} />
+            <AppsRail id="farm-dash" eyebrow="Flagship · WDG Farm Dash" title={<>One dashboard for the <i>whole farm</i>.</>} intro="Six screens from the live platform, left to right as a farm owner would see them." screens={FARM} cta={{ label: "Open Farm Dash ↗", href: "https://wdg-farm-dash.com" }} />
           </ErrorBoundary>
           <ErrorBoundary silent><Builds /></ErrorBoundary>
           <ErrorBoundary silent><More /></ErrorBoundary>

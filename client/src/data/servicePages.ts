@@ -21,9 +21,9 @@ export const servicePages: ServicePageData[] = [
     serviceId: "business-growth",
     eyebrow: "Video Production",
     h1: "Videographer & Video Production in Cheltenham & Gloucestershire",
-    seoTitle: "Videographer Cheltenham — Video Production from £450",
+    seoTitle: "Videographer Cheltenham — From £450",
     seoDescription:
-      "Cheltenham videographer for businesses: brand films, promotional videos, drone footage and social reels across Gloucestershire. Packages from £450 with reels included.",
+      "Cheltenham videographer for businesses: brand films, promo videos, drone footage and social reels across Gloucestershire. From £450, reels included.",
     keywords:
       "videographer Cheltenham, video production Cheltenham, videographer Gloucestershire, brand film, corporate video Gloucester, promotional video, business video production",
     intro:
@@ -52,9 +52,9 @@ export const servicePages: ServicePageData[] = [
     serviceId: "product-photography",
     eyebrow: "Product Photography",
     h1: "Product Photography for E-commerce & Brands",
-    seoTitle: "Product Photography Cheltenham — From £15 per Image",
+    seoTitle: "Product Photography Cheltenham from £15",
     seoDescription:
-      "Studio-lit, professionally edited product photography for e-commerce, Amazon and social media. From £15 per image, with photo and video bundles. Based in Cheltenham, Gloucestershire.",
+      "Studio-lit, retouched product photography for online shops, Amazon and social media. From £15 per image, with photo and video bundles. Cheltenham.",
     keywords:
       "product photography Cheltenham, e-commerce product photos, Amazon product photography UK, packshot photography Gloucestershire, lifestyle product photography",
     intro:
@@ -83,9 +83,9 @@ export const servicePages: ServicePageData[] = [
     serviceId: "product-videography",
     eyebrow: "Product Videography",
     h1: "Product Videos That Sell",
-    seoTitle: "Product Videography — Social Reels & Hero Videos from £50",
+    seoTitle: "Product Videos, Reels & Hero Films from £50",
     seoDescription:
-      "Product videos for e-commerce, ads and social media: quick-cut reels from £50, 60 second hero videos from £350 and 360° turntable shots. WDG Videography, Cheltenham.",
+      "Product videos for online shops, ads and social media: quick-cut reels from £50, 60 second hero videos from £350 and 360° turntable shots. Cheltenham.",
     keywords:
       "product videography UK, product video Cheltenham, e-commerce product video, social media product reels, 360 product video, product advert video",
     intro:
@@ -114,9 +114,9 @@ export const servicePages: ServicePageData[] = [
     serviceId: "website-design",
     eyebrow: "Website Design",
     h1: "Website Design in Cheltenham & Gloucestershire",
-    seoTitle: "Website Design Cheltenham — Fast, SEO-Optimised Business Websites",
+    seoTitle: "Website Design Cheltenham — From £800",
     seoDescription:
-      "Custom, mobile-friendly, SEO-optimised websites for local businesses in Cheltenham and Gloucestershire, with professional photography and video built in. From £800.",
+      "Custom, mobile-friendly websites for local businesses in Cheltenham and Gloucestershire, built to be found on Google. From £800.",
     keywords:
       "website design Cheltenham, web designer Gloucestershire, small business website, SEO website design, restaurant website design, local business web design",
     intro:
@@ -145,9 +145,9 @@ export const servicePages: ServicePageData[] = [
     serviceId: "social-media",
     eyebrow: "Social Media & Marketing",
     h1: "Social Media Management & Content Creation",
-    seoTitle: "Social Media Management Cheltenham — Content Creation & Marketing",
+    seoTitle: "Social Media Management Cheltenham",
     seoDescription:
-      "Social media management, content creation and brand strategy for Gloucestershire businesses. We film, edit, schedule and report so your channels grow while you run your business.",
+      "Social media management and content for Gloucestershire businesses. We film, edit, schedule and report while you run your business. Priced by quote.",
     keywords:
       "social media management Cheltenham, content creation Gloucestershire, social media marketing agency, Instagram content creator, TikTok marketing UK, brand strategy",
     intro:

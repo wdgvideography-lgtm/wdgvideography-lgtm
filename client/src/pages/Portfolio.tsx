@@ -110,7 +110,7 @@ export default function Portfolio() {
   return (
     <>
       <SEO
-        title="Video Portfolio — Brand Films, Reels & Event Video"
+        title="Video Portfolio: Films, Reels & Websites"
         description="Watch brand films, social reels and venue videos by WDG Videography, plus the live websites and apps we've built for businesses across Gloucestershire."
         keywords="video portfolio Cheltenham, brand film examples, social media reels, restaurant video, farm video, videographer showreel Gloucestershire"
         canonicalUrl="https://www.wdgvideography.com/portfolio"

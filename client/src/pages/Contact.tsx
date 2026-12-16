@@ -121,8 +121,8 @@ export default function Contact() {
   return (
     <div className="relative min-h-screen bg-background" style={{ overflowX: "clip" }}>
       <SEO
-        title="Contact Us — Book a Consultation"
-        description="Get in touch with WDG Videography for cinematic video production, brand videos, social media content, website design, and digital marketing services in Cheltenham, Gloucestershire. Free consultation available."
+        title="Contact Us in Cheltenham"
+        description="Talk to WDG Videography in Cheltenham about a video, website, business app or social media. Call 07584 065559 or send a message for a free consultation."
         keywords="contact WDG Videography, book videographer Cheltenham, video production enquiry, marketing consultation Gloucestershire, brand video quote"
         canonicalUrl="https://www.wdgvideography.com/contact"
       />
