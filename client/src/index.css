@@ -253,3 +253,24 @@ select.field { appearance: none; -webkit-appearance: none; }
 .bf-ch.on .bf-body, .bf-ch.on > p:first-child { opacity: 1; transform: none; transition-delay: .2s; }
 .pick { transition: background .35s ease, color .35s ease; }
 @media (hover: hover) and (pointer: fine) { .pick:hover { background: var(--color-ink); color: var(--color-paper); } .pick:hover span { color: inherit; } }
+
+/* Floating WhatsApp button (components/WhatsAppButton.tsx) */
+.wa-fab {
+  position: fixed; right: 20px; bottom: 64px; z-index: 90;
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .8rem 1.15rem .8rem .95rem; border-radius: 999px;
+  background: var(--foreground); color: var(--background);
+  font-weight: 600; font-size: .95rem; line-height: 1;
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / .45);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), background .2s, color .2s, opacity .35s;
+}
+.wa-fab svg { color: var(--color-gold); transition: color .2s; }
+.wa-fab:hover { background: var(--color-gold); color: var(--foreground); transform: translateY(-2px); }
+.wa-fab:hover svg { color: var(--foreground); }
+.wa-fab:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+.wa-fab.is-hidden { transform: translateY(160%); opacity: 0; pointer-events: none; }
+@media (max-width: 560px) {
+  .wa-fab { right: 14px; bottom: 64px; padding: .9rem; }
+  .wa-fab .wa-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-fab { transition: none; } }

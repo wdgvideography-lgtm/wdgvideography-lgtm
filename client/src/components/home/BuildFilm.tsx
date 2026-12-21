@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
 import { FILM, frameUrl } from "./buildFilm";
+import { whatsappLink } from "@/const";
 
 const CHAPTERS = [
   { from: -1, to: 0.15, n: "01", lines: ["Your place.", "Your story."], body: "Your place at dawn, filmed the way your customers see it." },
@@ -14,7 +15,7 @@ const CHAPTERS = [
   { from: 0.48, to: 0.64, n: "03", lines: ["Up", "close."], body: "Lens, light and the small details that make people want it." },
   { from: 0.69, to: 2, n: "04", lines: ["Film. Websites.", "Systems."], body: "The film that sells it, the website that books it and the system that runs it.", cta: true },
 ];
-const WHATSAPP = "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20video%20or%20a%20website%20for%20my%20business.";
+const WHATSAPP = whatsappLink();
 
 function Headline({ lines, label }: { lines: string[]; label: string }) {
   // Each line rises out of its own mask; letters stay inside whole words.

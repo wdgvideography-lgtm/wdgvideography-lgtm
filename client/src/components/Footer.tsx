@@ -1,3 +1,4 @@
+import { whatsappLink } from "@/const";
 /** Footer — editorial redesign (dark block that closes every page). */
 
 const quickLinks = [
@@ -75,6 +76,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-white/85">
               <li><a href="mailto:will@wdgvideography.com" className="hover:text-gold transition-colors">will@wdgvideography.com</a></li>
               <li><a href="tel:+447584065559" className="hover:text-gold transition-colors">+44 7584 065559</a></li>
+              <li><a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">WhatsApp Will</a></li>
               <li>Cheltenham, Gloucestershire</li>
             </ul>
             <a href="/get-a-quote" className="pill gold mt-7">Get my price</a>

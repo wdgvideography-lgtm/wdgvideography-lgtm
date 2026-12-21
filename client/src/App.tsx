@@ -13,6 +13,7 @@ import AppDevelopment from "./pages/AppDevelopment";
 import ServicePage from "./pages/ServicePage";
 import GetAQuote from "./pages/GetAQuote";
 import { servicePages } from "./data/servicePages";
+import WhatsAppButton from "./components/WhatsAppButton";
 
 function Router() {
   return (
@@ -63,6 +64,7 @@ function App() {
         <TooltipProvider>
           <Toaster />
           <Router />
+          <WhatsAppButton />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

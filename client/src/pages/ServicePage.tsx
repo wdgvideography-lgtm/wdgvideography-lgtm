@@ -19,6 +19,7 @@ import PhoneFan from "@/components/home/PhoneFan";
 import ColourGrade from "@/components/home/ColourGrade";
 import CTA from "@/components/home/CTA";
 import { useReveal } from "@/hooks/useReveal";
+import { whatsappLink } from "@/const";
 
 const BASE = "https://www.wdgvideography.com";
 
@@ -93,7 +94,7 @@ const TREATMENTS: Record<string, Treatment> = {
     statement: "Most web designers hand you a template and a stock-photo library. We design the site, then {shoot the photography and film} that fill it, so it looks like your business and nobody else's.",
     proof: <Websites />,
     // Ad visitors were leaving this page within seconds: give them the quickest way to ask a price.
-    secondary: { label: "WhatsApp Will", href: "https://wa.me/447584065559?text=Hi%20Will%2C%20I%27d%20like%20a%20price%20for%20a%20website%20for%20my%20business." },
+    secondary: { label: "WhatsApp Will", href: whatsappLink("Hi Will, I'd like a price for a website for my business.") },
   },
   "product-photography": {
     title: <>Products that look <i>worth it</i>.</>,

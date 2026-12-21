@@ -15,3 +15,9 @@ export const getLoginUrl = () => {
 
   return url.toString();
 };
+
+// Will's WhatsApp (the WDG business account). One place for every WhatsApp link on the site.
+export const WHATSAPP_NUMBER = "447584065559";
+export const whatsappLink = (
+  message = "Hi Will, I'd like a price for video or a website for my business.",
+) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
