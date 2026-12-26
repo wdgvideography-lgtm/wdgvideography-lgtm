@@ -1,41 +1,57 @@
 /**
  * The sections that follow the BuildFilm hero, in the same poster style:
- * PickAJob (cream, the four jobs, dearest first), ProofBand (ink, true numbers counting up),
+ * WhichOne (cream, the four problems and what fixes them, dearest first), Doubt (ink, "is it a waste of money?"), ProofBand (ink, true numbers counting up),
  * EmptyOpen (before/after of the hero film, drag to build), FirstLook (the free first look offer).
  */
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, useReveal } from "@/hooks/useReveal";
 import { SLIDER } from "./buildFilm";
+import { whatsappLink } from "@/const";
 
+/* Each job starts with the problem, in the customer's words, then what we do about it. */
 const JOBS = [
-  { n: "01", title: "System", price: "from £1,500", text: "Bookings, staff, stock and records in one app built around how you work.", href: "/app-development" },
-  { n: "02", title: "Website", price: "from £800", text: "Fast, search-ready, filled with our own photos and film.", href: "/website-design" },
-  { n: "03", title: "Film", price: "from £450", text: "Brand films and reels, shot and graded properly.", href: "/video-production" },
-  { n: "04", title: "Photos", price: "from £15 an image", text: "Product and social photos, studio-lit and edited.", href: "/product-photography" },
+  { problem: "It's all in my head, a diary and WhatsApp.", title: "System", price: "from £1,500", text: "One system for bookings, staff, stock and records, built around how you already work.", href: "/app-development" },
+  { problem: "I paid for a website and nobody rings.", title: "Website", price: "from £800", text: "A new one that says what you do, shows it, and makes it easy to get in touch.", href: "/website-design" },
+  { problem: "We're good at the job. Hopeless at showing it.", title: "Film", price: "from £450", text: "A film of your place, with short clips cut for your socials.", href: "/video-production" },
+  { problem: "It looks better in your hand than it does online.", title: "Photos", price: "from £15 an image", text: "Proper photos of what you sell, lit, edited and ready for your shop.", href: "/product-photography" },
 ];
 
-export function PickAJob() {
+export function WhichOne() {
   const ref = useReveal<HTMLElement>();
   return (
-    <section ref={ref} id="services" data-drone="Pick a job" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[14vh] pb-[12vh]">
+    <section ref={ref} id="services" data-drone="Which one's you?" className="bg-paper text-ink px-5 sm:px-10 lg:px-14 pt-[14vh] pb-[12vh]">
       <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-        <h2 className="cond rv text-[clamp(64px,12vw,200px)] leading-[.9] uppercase">Pick a job.</h2>
-        <p className="rv max-w-[34ch] text-[17px] text-muted-foreground">Or pick all four, so your film, photos, website and system all look like they belong together.</p>
+        <h2 className="cond rv text-[clamp(56px,11vw,184px)] leading-[.9] uppercase">Which one's you?</h2>
+        <p className="rv max-w-[34ch] text-[17px] text-muted-foreground">Pick the one that's costing you work. If it's more than one, we can do them together.</p>
       </div>
       <ol className="grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-4 border border-ink/15">
         {JOBS.map((j, i) => (
-          <li key={j.n} className="rv bg-paper" style={{ transitionDelay: `${i * 70}ms` }}>
-            <a href={j.href} className="pick group flex h-full flex-col justify-between gap-10 p-6 sm:p-7 min-h-[200px] sm:min-h-[260px]">
-              <span className="flex justify-between font-mono text-[12px] tracking-[.18em] text-muted-foreground"><span>{j.n}</span><span aria-hidden="true">→</span></span>
+          <li key={j.title} className="rv bg-paper" style={{ transitionDelay: `${i * 70}ms` }}>
+            <a href={j.href} className="pick group flex h-full flex-col justify-between gap-10 p-6 sm:p-7 min-h-[200px] sm:min-h-[340px]">
+              <h3 className="cond text-[clamp(34px,2.9vw,46px)] leading-[1.02] uppercase">{j.problem}</h3>
               <span>
-                <span className="cond block text-[clamp(52px,5.4vw,84px)] leading-[.9] uppercase">{j.title}</span>
-                <span className="block font-mono text-[13px] tracking-[.06em] mt-2">{j.price}</span>
-                <span className="block text-[15px] text-muted-foreground mt-3 max-w-[30ch]">{j.text}</span>
+                <span className="block text-[16px] max-w-[30ch]">{j.text}</span>
+                <span className="flex justify-between font-mono text-[13px] tracking-[.06em] mt-4 pt-4 border-t border-current/20"><span>{j.title} {j.price}</span><span aria-hidden="true">→</span></span>
               </span>
             </a>
           </li>
         ))}
       </ol>
+    </section>
+  );
+}
+
+/** The doubt most owners have about spending the money, answered straight. Also used on the website page. */
+export function Doubt() {
+  const ref = useReveal<HTMLElement>();
+  return (
+    <section ref={ref} data-drone="Is it worth it?" className="bg-ink text-white px-5 sm:px-10 lg:px-14 py-[14vh] grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
+      <h2 className="cond rv text-[clamp(48px,7.4vw,124px)] leading-[.95] uppercase">“Is it a <span className="text-gold">waste of money?”</span></h2>
+      <div className="rv text-[17px] text-white/85 max-w-[46ch] space-y-4">
+        <p>It can be. If word of mouth keeps you full all year, spend it on something else.</p>
+        <p>If you get quiet spells, or people keep asking whether you're still open, send Will your web address. He'll tell you honestly whether it needs replacing. That bit's free.</p>
+        <a href={whatsappLink("Hi Will, can you have a look at my website and tell me if it needs replacing? It's ")} target="_blank" rel="noopener noreferrer" className="pill gold !mt-7">Send Will my website</a>
+      </div>
     </section>
   );
 }

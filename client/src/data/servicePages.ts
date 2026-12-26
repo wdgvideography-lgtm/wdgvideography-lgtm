@@ -120,7 +120,7 @@ export const servicePages: ServicePageData[] = [
     keywords:
       "website design Cheltenham, web designer Gloucestershire, small business website, SEO website design, restaurant website design, local business web design",
     intro:
-      "Fast, custom-designed websites that rank on Google and turn visitors into enquiries. Because we're filmmakers too, your site launches with professional photos and video rather than stock images.",
+      "Somebody looks you up, can't tell what you do, and rings the next one down. We build websites that make it obvious what you do and easy to get in touch. We can shoot the photos and film to fill it too. Websites from £800, price agreed before we start.",
     image: "/assets/site-amc.jpg",
     imageAlt: "AMC Transport Solutions website designed by WDG Videography",
     priceFrom: "£800",

@@ -17,6 +17,8 @@ import WorkShowcase from "@/components/home/WorkShowcase";
 import Websites from "@/components/home/Websites";
 import PhoneFan from "@/components/home/PhoneFan";
 import ColourGrade from "@/components/home/ColourGrade";
+import Journey from "@/components/home/Journey";
+import { Doubt } from "@/components/home/BuildSections";
 import CTA from "@/components/home/CTA";
 import { useReveal } from "@/hooks/useReveal";
 import { whatsappLink } from "@/const";
@@ -78,7 +80,7 @@ const TREATMENTS: Record<string, Treatment> = {
     video: "/media/harvest-sunset.mp4", poster: "/media/harvest-sunset.jpg",
     statementEyebrow: "01 — What you get",
     statement: "A brand film tells your story in two minutes. The reels we cut from the same shoot keep it {in front of people} for the next two months.",
-    proof: <><WorkShowcase /><ColourGrade /></>,
+    proof: <><WorkShowcase /><Journey /><ColourGrade /></>,
   },
   "social-media-marketing": {
     title: <>Content people <i>actually</i> watch.</>,
@@ -88,10 +90,10 @@ const TREATMENTS: Record<string, Treatment> = {
     proof: <PhoneFan />,
   },
   "website-design": {
-    title: <>Websites built to be <i>found</i>.</>,
+    title: <>Paid for a website and the phone <i>still</i> doesn't ring?</>,
     image: "/sites/longhorn-desktop.webp", imagePosition: "top",
     statementEyebrow: "01 — Why us",
-    statement: "Most web designers hand you a template and a stock-photo library. We design the site, then {shoot the photography and film} that fill it, so it looks like your business and nobody else's.",
+    statement: "Most sites get built, go live, and then nobody touches them. We build one that tells people {what you do in the first few seconds}, and we can shoot the photos and film of your actual business to go in it.",
     proof: <Websites />,
     // Ad visitors were leaving this page within seconds: give them the quickest way to ask a price.
     secondary: { label: "WhatsApp Will", href: whatsappLink("Hi Will, I'd like a price for a website for my business.") },
@@ -184,6 +186,8 @@ export default function ServicePage({ slug }: { slug: string }) {
         <ErrorBoundary silent>
           <Pillars eyebrow="Why it works" title={<>What you're <i>paying for</i>.</>} items={page.benefits} />
         </ErrorBoundary>
+
+        {slug === "website-design" && <ErrorBoundary silent><Doubt /></ErrorBoundary>}
 
         <ErrorBoundary silent><FAQ items={page.faqs} /></ErrorBoundary>
 

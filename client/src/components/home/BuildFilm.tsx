@@ -1,26 +1,28 @@
 /**
  * BuildFilm — the homepage hero. A film played frame by frame as you scroll (high street at dawn → from the air →
- * up close → screen to street), with huge condensed headlines over it ("YOUR PLACE. YOUR STORY." → "FILM. WEBSITES. SYSTEMS.").
+ * up close → screen to street), with huge condensed headlines over it ("PEOPLE LOOK YOU UP FIRST." → "LET'S FIX THAT.").
  * Frames are drawn on a canvas (scrubbing a <video> stutters); landscape frames on wide screens, portrait on phones.
- * Reduced motion: the finished frame and the closing headline, no scrubbing.
+ * Reduced motion: the finished frame with the opening headline and the fix, no scrubbing.
  */
 import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
 import { FILM, frameUrl } from "./buildFilm";
 import { whatsappLink } from "@/const";
 
+// The words follow the customer's problem: they get looked up, what's found lets them down, the work goes
+// elsewhere, and then the fix. The first and last chapters carry the buttons, so nobody has to scroll to ask.
 const CHAPTERS = [
-  { from: -1, to: 0.15, n: "01", lines: ["Your place.", "Your story."], body: "Your place at dawn, filmed the way your customers see it." },
-  { from: 0.17, to: 0.44, n: "02", lines: ["From", "the air."], body: "Drone footage of the land, the farm and the town around you." },
-  { from: 0.48, to: 0.64, n: "03", lines: ["Up", "close."], body: "Lens, light and the small details that make people want it." },
-  { from: 0.69, to: 2, n: "04", lines: ["Film. Websites.", "Systems."], body: "The film that sells it, the website that books it and the system that runs it.", cta: true },
+  { from: -1, to: 0.15, n: "01", lines: ["People look", "you up first."], body: "Before they ring, book or turn up. What do they find?", cta: true },
+  { from: 0.17, to: 0.44, n: "02", lines: ["An old", "website?"], body: "A few photos off your phone, and a Facebook page nobody's touched for months." },
+  { from: 0.48, to: 0.64, n: "03", lines: ["They ring", "someone else."], body: "And you never hear about it." },
+  { from: 0.69, to: 2, n: "04", lines: ["Let's", "fix that."], body: "We film your place, take the photos and build the website, so what they find is as good as the job you do.", cta: true },
 ];
 const WHATSAPP = whatsappLink();
 
 function Headline({ lines, label }: { lines: string[]; label: string }) {
   // Each line rises out of its own mask; letters stay inside whole words.
   return (
-    <h2 className="cond text-[clamp(70px,13.5vw,220px)] leading-[.9] uppercase" aria-label={label}>
+    <h2 className="cond text-[clamp(44px,min(13.5vw,19vh),220px)] max-sm:text-[clamp(44px,min(18vw,9.4vh),84px)] leading-[.9] uppercase" aria-label={label}>
       {lines.map((l, i) => (
         <span key={i} className="bf-line block overflow-hidden" aria-hidden="true">
           <span className="block" style={{ transitionDelay: `${i * 90}ms` }}>{l}</span>
@@ -35,7 +37,7 @@ function Closing({ dark = true }: { dark?: boolean }) {
     <div className="flex flex-wrap items-center gap-3 mt-7">
       <a href="/get-a-quote" className="pill gold">Get my price</a>
       <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`pill ghost ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>WhatsApp Will</a>
-      <p className={`w-full text-[13px] mt-1 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Systems from £1,500</p>
+      <p className={`w-full text-[13px] mt-1 pr-14 sm:pr-0 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Systems from £1,500</p>
     </div>
   );
 }
@@ -194,23 +196,24 @@ export default function BuildFilm() {
         <div ref={bar} hidden />
         <div className="absolute inset-x-0 bottom-0 px-5 sm:px-10 lg:px-14 pb-[9vh]">
           <p className="mono-tag text-gold mb-3">WDG VIDEOGRAPHY · CHELTENHAM</p>
-          <Headline lines={CHAPTERS[3].lines} label="Film. Websites. Systems." />
+          <Headline lines={CHAPTERS[0].lines} label={CHAPTERS[0].lines.join(" ")} />
+          <p className="text-white/85 text-[16px] sm:text-[19px] mt-4 max-w-[44ch]">{CHAPTERS[0].body} {CHAPTERS[3].body}</p>
           <Closing />
         </div>
-        <p className="absolute right-6 sm:right-10 bottom-3 font-mono text-[10px] tracking-[.12em] text-white/55">{FILM.credit}</p>
+        <p className="absolute left-5 right-5 sm:left-auto sm:right-10 bottom-3 font-mono text-[9px] tracking-[.02em] sm:text-[10px] sm:tracking-[.12em] text-white/55">{FILM.credit}</p>
       </section>
     );
   }
 
   return (
-    <section ref={section} id="home" className="relative bg-ink" style={{ height: "760vh" }} aria-label="Introduction">
+    <section ref={section} id="home" className="relative bg-ink" style={{ height: "480vh" }} aria-label="Introduction">
       {h1}
       <div className="sticky top-0 h-[100svh] overflow-hidden text-white">
         <canvas ref={canvas} className="absolute inset-0 w-full h-full" aria-hidden="true" />
         <div className="absolute inset-0 pointer-events-none film-grain" aria-hidden="true" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(0,0,0,.45) 0%, transparent 24%, transparent 42%, rgba(0,0,0,.78) 100%)" }} aria-hidden="true" />
 
-        <div className="absolute top-[78px] sm:top-[92px] left-5 sm:left-10 lg:left-14 right-5 sm:right-10 lg:right-14 flex justify-between font-mono text-[11px] tracking-[.18em] text-white/80 pointer-events-none" aria-hidden="true">
+        <div className="absolute top-[78px] sm:top-[92px] left-5 sm:left-10 lg:left-14 right-5 sm:right-10 lg:right-14 flex [@media(max-height:480px)]:hidden justify-between font-mono text-[11px] tracking-[.18em] text-white/80 pointer-events-none" aria-hidden="true">
           <span>WDG VIDEOGRAPHY · CHELTENHAM</span>
           <span className="hidden sm:inline">SYSTEMS · FILM · WEBSITES</span>
         </div>
@@ -220,17 +223,17 @@ export default function BuildFilm() {
         </div>
 
         {CHAPTERS.map((c, i) => (
-          <div key={c.n} className={`bf-ch ${chapter === i ? "on" : ""} absolute left-5 right-8 sm:left-10 lg:left-14 bottom-[8vh] sm:bottom-[9vh]`} aria-hidden={chapter !== i}>
-            <p className="font-mono text-[12px] tracking-[.2em] text-gold mb-3">{c.n} / 04</p>
+          <div key={c.n} className={`bf-ch ${chapter === i ? "on" : ""} absolute left-5 right-8 sm:left-10 lg:left-14 bottom-[11vh] sm:bottom-[9vh]`} aria-hidden={chapter !== i}>
+            <p className="font-mono text-[12px] tracking-[.2em] text-gold mb-3 [@media(max-height:480px)]:hidden">{c.n} / 04</p>
             <Headline lines={c.lines} label={c.lines.join(" ")} />
             {c.body && <p className="bf-body text-white/85 text-[16px] sm:text-[19px] mt-4 max-w-[44ch]">{c.body}</p>}
             {c.cta && <div className={`bf-body ${chapter === i ? "pointer-events-auto" : "pointer-events-none"}`} inert={chapter !== i}><Closing /></div>}
           </div>
         ))}
 
-        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO PLAY</div>
+        <div className={`absolute left-1/2 -translate-x-1/2 bottom-3 font-mono text-[10px] tracking-[.3em] text-white/60 [@media(max-height:480px)]:hidden transition-opacity duration-500 ${chapter === 0 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">SCROLL TO PLAY</div>
 
-        <p className={`${chapter === 0 ? "bottom-9" : "bottom-3"} sm:bottom-3 absolute right-6 sm:right-10 font-mono text-[10px] tracking-[.12em] text-white/55 pointer-events-none`}>{FILM.credit}</p>
+        <p className={`${chapter === 0 ? "bottom-9" : "bottom-3"} sm:bottom-3 absolute left-5 right-5 sm:left-auto sm:right-10 font-mono text-[9px] tracking-[.02em] sm:text-[10px] sm:tracking-[.12em] text-white/55 pointer-events-none`}>{FILM.credit}</p>
 
       </div>
     </section>
