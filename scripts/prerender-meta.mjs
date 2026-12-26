@@ -24,6 +24,7 @@ const RELATED = `<section><h2>Also from WDG</h2><ul>
 <li><a href="https://wdg-farm-dash.com">WDG Farm Dash</a> — farm management app from WDG Agriculture</li></ul></section>`;
 
 const SUMMARY = `<h1>Business systems, video, photography and websites in Cheltenham</h1>
+<p>People look you up before they ring. If all they find is an old website and a few photos off your phone, they ring someone else and you never hear about it. We film your place, take the photos and build the website, so what they find is as good as the job you do.</p>
 <p>Everything your business needs: custom systems to run it, video and photography for your social media and website, and the website itself. No juggling a developer, a photographer, a videographer and a web designer. WDG Videography works with businesses in Cheltenham, Gloucestershire and across England.</p>
 <h2>What WDG does</h2>${servicePages.map((p) => `<h3><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></h3><p>${esc(p.intro)}</p>`).join("")}${NAV}`;
 

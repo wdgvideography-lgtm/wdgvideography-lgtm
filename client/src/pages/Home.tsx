@@ -7,15 +7,13 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BuildFilm from "@/components/home/BuildFilm";
-import { PickAJob, ProofBand, EmptyOpen, FirstLook } from "@/components/home/BuildSections";
+import { WhichOne, ProofBand, EmptyOpen, Doubt, FirstLook } from "@/components/home/BuildSections";
 import WorkShowcase from "@/components/home/WorkShowcase";
 import Websites from "@/components/home/Websites";
 import PhoneFan from "@/components/home/PhoneFan";
-import ColourGrade from "@/components/home/ColourGrade";
 import { Prices } from "@/components/home/Services";
 import DroneFlight from "@/components/home/DroneFlight";
 import { Marquee, Apps } from "@/components/home/Closing";
-import Journey from "@/components/home/Journey";
 
 export default function Home() {
   return (
@@ -30,16 +28,15 @@ export default function Home() {
         <ErrorBoundary silent><Navbar /></ErrorBoundary>
         <main>
           <ErrorBoundary silent><BuildFilm /></ErrorBoundary>
-          <ErrorBoundary silent><PickAJob /></ErrorBoundary>
+          <ErrorBoundary silent><WhichOne /></ErrorBoundary>
           <ErrorBoundary silent><ProofBand /></ErrorBoundary>
           <ErrorBoundary silent><EmptyOpen /></ErrorBoundary>
           <div data-drone="The work"><ErrorBoundary silent><WorkShowcase /></ErrorBoundary></div>
           <div data-drone="Websites"><ErrorBoundary silent><Websites /></ErrorBoundary></div>
           <div data-drone="Socials"><ErrorBoundary silent><PhoneFan /><Marquee /></ErrorBoundary></div>
-          <div data-drone="The grade"><ErrorBoundary silent><ColourGrade /></ErrorBoundary></div>
           <div data-drone="Prices"><ErrorBoundary silent><Prices /></ErrorBoundary></div>
           <div data-drone="Apps"><ErrorBoundary silent><Apps /></ErrorBoundary></div>
-          <div data-drone="How it works"><ErrorBoundary silent><Journey /></ErrorBoundary></div>
+          <ErrorBoundary silent><Doubt /></ErrorBoundary>
           <ErrorBoundary silent><FirstLook /></ErrorBoundary>
         </main>
         <ErrorBoundary silent><DroneFlight /></ErrorBoundary>
