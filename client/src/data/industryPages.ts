@@ -36,7 +36,7 @@ export const industryPages: IndustryPageData[] = [
     h1: "Website design for restaurants and pubs in Gloucestershire",
     seoTitle: "Restaurant & Pub Websites, Gloucestershire",
     seoDescription:
-      "Menu out of date? Can't book online? Websites for restaurants and pubs in Gloucestershire, with photos and film of your own place. From £800.",
+      "Menu out of date? Can't book online? Restaurant and pub websites in Gloucestershire from £800. We can shoot the photos and film too.",
     keywords: "restaurant website design, pub website design, restaurant websites Gloucestershire, restaurant web designer Cheltenham, pub website Tewkesbury",
     intro:
       "Somebody's choosing where to eat tonight. If they can't read your menu on their phone, or can't see how to book, they pick somewhere else. We build restaurant and pub websites that answer both in seconds.",
@@ -74,7 +74,7 @@ export const industryPages: IndustryPageData[] = [
     intro:
       "Word of mouth is great until it goes quiet. When somebody new looks you up, they want to know what you do, where you go and how to get a price. We build websites that tell them straight away.",
     image: "/media/amc-truck.jpg",
-    imageAlt: "An AMC Transport Solutions tanker filmed from the air by WDG Videography",
+    imageAlt: "A tanker on a country road, filmed from the air by WDG Videography",
     problemsTitle: "Sound familiar?",
     problems: [
       { problem: "I'm flat out, then there's nothing.", fix: "A page for each service you offer, so people searching for that job can find you, not just people who already know you." },
@@ -83,7 +83,7 @@ export const industryPages: IndustryPageData[] = [
       { problem: "I haven't got time to write a website.", fix: "You talk, we write it. You check it's right before it goes live." },
     ],
     statement:
-      "AMC Transport Solutions runs day and night. We rebuilt its website around {what customers need in a hurry}: which services they do, and the quickest way to get a price. Then we filmed the fleet to go in it.",
+      "AMC Transport Solutions runs day and night. We rebuilt its website around {what customers need in a hurry}: which services they do, and the quickest way to get a price. We filmed from the air for it too.",
     whatsapp: "Hi Will, I'd like a price for a website for my business. We do ",
     faqs: [
       { q: "How much is a website for a small firm?", a: "Websites start from £800. The price depends on how many services you need to show and whether you want photos or film. It's fixed in writing before we start." },
@@ -100,7 +100,7 @@ export const industryPages: IndustryPageData[] = [
     h1: "Website design for holiday lets, retreats and small venues",
     seoTitle: "Holiday Let & Retreat Websites",
     seoDescription:
-      "Lost among hundreds of listings? Websites for holiday lets, retreats and small venues, with photos and drone film. From £800.",
+      "Lost among hundreds of listings? Holiday let, retreat and small venue websites from £800. We can shoot the photos and drone film too.",
     keywords: "holiday let website design, holiday cottage website, retreat website design, B&B website Cotswolds, glamping website design",
     intro:
       "On a listing site you're one small photo next to hundreds of others. Your own website is where people can picture themselves there. We build it around the place, the rooms and the reasons to choose you.",
