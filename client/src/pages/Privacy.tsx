@@ -5,8 +5,9 @@ import ErrorBoundary from "@/components/ErrorBoundary";
 
 /** Privacy policy. Keep the "Who we share it with" list in step with the code:
  *  client/src/lib/enquiry.ts sends the contact form to WDG Business Management
- *  (Supabase) and the Base44 email handler. */
-const UPDATED = "17 November 2026";
+ *  (Supabase) and the Base44 email handler. Meta lead forms (Facebook and
+ *  Instagram adverts) link here too. */
+const UPDATED = "27 December 2026";
 
 export default function Privacy() {
   return (
@@ -33,6 +34,7 @@ export default function Privacy() {
         <ul>
           <li><strong>When you send an enquiry:</strong> your name, email address, phone number (if you give it), the service you're interested in and your message.</li>
           <li><strong>When you become a client:</strong> the contact and billing details needed to quote, deliver the work and invoice you, plus the files and footage you share with us or that we film for you.</li>
+          <li><strong>When you fill in a form on one of our Facebook or Instagram adverts:</strong> the details you give, such as your name, phone number, business name and the best time to ring you.</li>
           <li><strong>When you use our price checker:</strong> your answers, any notes you add and the contact details you give. If you send it, it becomes an enquiry like any other. With it we keep your browser type and a scrambled code made from your IP address, only to stop spam and repeated sending; we delete them after 30 days. Until then your answers are kept only in your own browser (for up to 30 days) so you don't lose them; your answers and details only reach us when you press send (the page does load our price list from our system as it opens).</li>
           <li><strong>When you visit the site:</strong> our hosting and database providers keep short-lived technical logs (such as IP address and browser type) to keep things secure. We also count page views in our own business system: which page was viewed, the day, the name of the website that sent you (for example google.com or chatgpt.com) and whether you were on a phone, tablet or computer, the country your connection or your device's time zone setting points to, whether you arrived from an advert or tagged link (the campaign name in the link, such as utm_source), how long the page was on screen, and whether you tapped to call, email or WhatsApp us or sent a form. If a page goes wrong in your browser we also record the error message, with any web or email addresses, quoted text and long numbers removed. This count uses no cookies, stores nothing in your browser and keeps no IP address or anything else that identifies you; daily counts are kept for up to two years. We don't use advertising or analytics cookies on this website.</li>
         </ul>
@@ -60,6 +62,7 @@ export default function Privacy() {
           <li><strong>Vercel</strong> — hosts this website.</li>
           <li><strong>Google Fonts</strong> — supplies the website fonts, so Google receives your IP address when a page loads.</li>
           <li><strong>Supabase</strong> — stores enquiries and client records in our business management system (data held in London).</li>
+          <li><strong>Meta (Facebook and Instagram)</strong> — collects and passes on the forms you fill in on our adverts there.</li>
           <li><strong>Base44</strong> — forwards website enquiries to our inbox.</li>
           <li><strong>Zoho Mail</strong> — our business email.</li>
           <li><strong>Anthropic</strong> — the AI assistant described above.</li>
