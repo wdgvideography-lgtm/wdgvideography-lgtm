@@ -1,4 +1,5 @@
 import { whatsappLink } from "@/const";
+import { industryPages } from "@/data/industryPages";
 /** Footer — editorial redesign (dark block that closes every page). */
 
 const quickLinks = [
@@ -12,6 +13,7 @@ const quickLinks = [
   { label: "Product Videography", href: "/product-videography" },
   { label: "Website Design", href: "/website-design" },
   { label: "Social Media Marketing", href: "/social-media-marketing" },
+  ...industryPages.map((p) => ({ label: `Websites for ${p.eyebrow}`, href: `/${p.slug}` })),
 ];
 
 const socialLinks = [

@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { servicePages } from "../client/src/data/servicePages.ts";
+import { industryPages } from "../client/src/data/industryPages.ts";
 
 const out = path.resolve("dist/public");
 const base = fs.readFileSync(path.join(out, "index.html"), "utf8");
@@ -16,7 +17,7 @@ const CONTACT = `<section><h2>Contact WDG Videography</h2><p>Based in Cheltenham
 <ul><li>Phone: <a href="tel:+447584065559">+44 7584 065559</a></li><li>Email: <a href="mailto:will@wdgvideography.com">will@wdgvideography.com</a></li><li><a href="${SITE}/contact">Book a free consultation</a></li></ul></section>`;
 
 const from = (v) => (/^£/.test(v) ? ` — from ${esc(v)}` : "");
-const NAV = `<nav aria-label="Services"><ul>${servicePages.map((p) => `<li><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></li>`).join("")}<li><a href="${SITE}/app-development">Custom app development — from £1,500</a></li><li><a href="${SITE}/portfolio">Portfolio</a></li></ul></nav>`;
+const NAV = `<nav aria-label="Services"><ul>${servicePages.map((p) => `<li><a href="${SITE}/${p.slug}">${esc(p.eyebrow)}${from(p.priceFrom)}</a></li>`).join("")}<li><a href="${SITE}/app-development">Custom app development — from £1,500</a></li>${industryPages.map((p) => `<li><a href="${SITE}/${p.slug}">Websites for ${esc(p.eyebrow)}</a></li>`).join("")}<li><a href="${SITE}/portfolio">Portfolio</a></li></ul></nav>`;
 
 const RELATED = `<section><h2>Also from WDG</h2><ul>
 <li><a href="https://wdg-agriculture.co.uk">WDG Agriculture</a> — drone surveys for farms, construction and inspection in Gloucestershire</li>
@@ -35,6 +36,15 @@ function servicePage(p) {
   const bn = p.benefits.map((b) => `<li><strong>${esc(b.title)}</strong>: ${esc(b.text)}</li>`).join("");
   const fq = p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("");
   return wrap(`<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p><h2>Packages${from(p.priceFrom).replace(' — ', ' (').replace(/$/, from(p.priceFrom) ? ')' : '')}</h2><ul>${pk}</ul><h2>Why WDG</h2><ul>${bn}</ul><h2>Questions</h2>${fq}${NAV}`);
+}
+
+// One kind of business: their problems and the fix, then the same website prices as /website-design.
+function industryPage(p) {
+  const web = servicePages.find((s) => s.slug === "website-design");
+  const pk = web.packages.map((k) => `<li><strong>${esc(k.name)} — ${esc(k.price)}</strong>: ${esc(k.features.join(", "))}</li>`).join("");
+  const plain = (s) => esc(s.replace(/[{}]/g, ""));
+  return wrap(`<h1>${esc(p.h1)}</h1><p>${plain(p.headline)}</p><p>${esc(p.intro)}</p><h2>${esc(p.problemsTitle)}</h2>${p.problems.map((x) => `<h3>${esc(x.problem)}</h3><p>${esc(x.fix)}</p>`).join("")}
+<h2>A real example</h2><p>${plain(p.statement)}</p><h2>What it costs</h2><ul>${pk}</ul><h2>Questions</h2>${p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}${NAV}`);
 }
 
 const faqLd = (p) => `<script type="application/ld+json">${JSON.stringify({
@@ -92,6 +102,10 @@ const routes = {
 };
 for (const p of servicePages) {
   routes[p.slug] = { title: `${p.seoTitle} | WDG Videography`, desc: p.seoDescription, body: servicePage(p), ld: faqLd(p) };
+}
+
+for (const p of industryPages) {
+  routes[p.slug] = { title: `${p.seoTitle} | WDG Videography`, desc: p.seoDescription, body: industryPage(p), ld: faqLd(p) };
 }
 
 const fill = (h, body, ld = "") => h.replace(/<div id="root"><\/div>/, body).replace("</head>", `${ld}</head>`);

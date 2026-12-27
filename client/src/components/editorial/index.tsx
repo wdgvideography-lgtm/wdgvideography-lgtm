@@ -143,6 +143,10 @@ export function words(s: string): StatementWord[] {
   const out: StatementWord[] = [];
   s.split(/(\{[^}]+\})/).forEach((part) => {
     if (!part) return;
+    const last = out[out.length - 1];
+    // A comma or full stop straight after {italics} belongs to that word, not to the next one.
+    const punct = typeof last === "object" ? part.match(/^[,.:;?!]+/)?.[0] : undefined;
+    if (punct && typeof last === "object") { last.i += punct; part = part.slice(punct.length); }
     if (part.startsWith("{")) out.push({ i: part.slice(1, -1) });
     else part.trim().split(/\s+/).forEach((w) => w && out.push(w));
   });

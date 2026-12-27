@@ -2,6 +2,7 @@
  * Websites — live client sites, shown as stacking panels. Each panel has a browser frame whose
  * full-page screenshot scrolls on its own while in view, a phone with the mobile view, and a link to the real site.
  */
+import type { ReactNode } from "react";
 import { useReveal } from "@/hooks/useReveal";
 
 type Site = {
@@ -47,18 +48,45 @@ const SITES: Site[] = [
   },
 ];
 
-function Panel({ s, i }: { s: Site; i: number }) {
+/** Live sites shown as the example on a sector page (pages/IndustryPage.tsx) but not in the home page stack. */
+const SECTOR_SITES: Site[] = [
+  {
+    key: "belair", name: "Château Bel Air", url: "https://belair-estate.com/", domain: "belair-estate.com",
+    sector: "Vineyard apartments · Dordogne, France",
+    blurb: "Three apartments in the grounds of a 17th-century château. Each one has its own story and photos, with the estate, the vines and the area around it, and a clear way to check dates.",
+    did: ["Design", "Build", "Copy", "SEO", "Flyer & brochure"],
+    tone: { bg: "oklch(0.27 0.035 155)", fg: "#f3eee4", sub: "rgba(243,238,228,.65)", chip: "rgba(255,255,255,.1)" },
+  },
+];
+
+export const siteByKey = (key: string) => [...SITES, ...SECTOR_SITES].find((s) => s.key === key);
+
+/** One live site on its own, for pages that show a single example. */
+export function OneSite({ siteKey, title }: { siteKey: string; title: ReactNode }) {
+  const ref = useReveal<HTMLElement>(0.05);
+  const site = siteByKey(siteKey);
+  if (!site) return null;
+  return (
+    <section ref={ref} id="example" className="px-5 sm:px-8 lg:px-14 py-[10vh]" aria-label={`Example: ${site.name}`}>
+      <h2 className="rv display text-[clamp(38px,5vw,84px)] mb-10 max-w-[18ch]">{title}</h2>
+      <Panel s={site} />
+    </section>
+  );
+}
+
+/** `i` is the place in the stack on the home page; leave it out for a panel on its own. */
+function Panel({ s, i }: { s: Site; i?: number }) {
   const ref = useReveal<HTMLDivElement>(0.25);
   const light = s.key === "agri";
   return (
-    <div ref={ref} className="rv sticky" style={{ top: `calc(72px + ${i * 14}px)`, zIndex: i + 1 }}>
+    <div ref={ref} className={i === undefined ? "rv" : "rv sticky"} style={i === undefined ? undefined : { top: `calc(72px + ${i * 14}px)`, zIndex: i + 1 }}>
       <article className="rounded-[26px] overflow-hidden shadow-[0_40px_80px_-40px_rgba(0,0,0,.45)]"
-        style={{ background: s.tone.bg, color: s.tone.fg, minHeight: "min(82vh, 760px)" }}>
+        style={{ background: s.tone.bg, color: s.tone.fg, minHeight: i === undefined ? undefined : "min(82vh, 760px)" }}>
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-8 lg:gap-12 p-7 sm:p-10 lg:p-14 items-center h-full">
           {/* copy */}
           <div>
             <div className="flex items-center gap-3 mono-tag" style={{ color: s.tone.sub }}>
-              <span>{String(i + 1).padStart(2, "0")}</span><span className="hairline w-10" style={{ background: s.tone.sub }} /><span>Live site</span>
+              {i !== undefined && <><span>{String(i + 1).padStart(2, "0")}</span><span className="hairline w-10" style={{ background: s.tone.sub }} /></>}<span>Live site</span>
             </div>
             <h3 className="font-display text-[clamp(34px,4.2vw,66px)] leading-[.98] mt-4">{s.name}</h3>
             <p className="mt-2 text-[15px]" style={{ color: s.tone.sub }}>{s.sector}</p>

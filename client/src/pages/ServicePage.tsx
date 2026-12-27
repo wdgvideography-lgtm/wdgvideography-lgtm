@@ -22,8 +22,9 @@ import { Doubt } from "@/components/home/BuildSections";
 import CTA from "@/components/home/CTA";
 import { useReveal } from "@/hooks/useReveal";
 import { whatsappLink } from "@/const";
+import { pageSchema, BASE_URL } from "@/lib/pageSchema";
+import { industryPages } from "@/data/industryPages";
 
-const BASE = "https://www.wdgvideography.com";
 
 /* Per-service art direction: hero media, headline, statement and proof. */
 interface Treatment {
@@ -124,39 +125,16 @@ export default function ServicePage({ slug }: { slug: string }) {
   const page = servicePages.find((p) => p.slug === slug);
   if (!page) return <NotFound />;
   const t = TREATMENTS[slug];
-  const url = `${BASE}/${page.slug}`;
+  const url = `${BASE_URL}/${page.slug}`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        name: page.eyebrow,
-        serviceType: page.eyebrow,
-        description: page.seoDescription,
-        url,
-        image: `${BASE}${page.image}`,
-        areaServed: ["Cheltenham", "Gloucester", "Gloucestershire", "England"],
-        provider: { "@type": "LocalBusiness", name: "WDG Videography", url: BASE, telephone: "+447584065559" },
-        offers: page.packages.map((p) => ({ "@type": "Offer", name: p.name, description: p.features.join(", ") })),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
-          { "@type": "ListItem", position: 2, name: page.eyebrow, item: url },
-        ],
-      },
-    ],
-  };
+  const jsonLd = pageSchema({
+    slug: page.slug, name: page.eyebrow, serviceType: page.eyebrow, description: page.seoDescription, image: page.image,
+    areaServed: ["Cheltenham", "Gloucester", "Gloucestershire", "England"], packages: page.packages, faqs: page.faqs,
+  });
 
   return (
     <div className="relative min-h-screen bg-background" style={{ overflowX: "clip" }}>
-      <SEO title={page.seoTitle} description={page.seoDescription} keywords={page.keywords} canonicalUrl={url} ogImage={`${BASE}${page.image}`} />
+      <SEO title={page.seoTitle} description={page.seoDescription} keywords={page.keywords} canonicalUrl={url} ogImage={`${BASE_URL}${page.image}`} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
@@ -188,6 +166,17 @@ export default function ServicePage({ slug }: { slug: string }) {
         </ErrorBoundary>
 
         {slug === "website-design" && <ErrorBoundary silent><Doubt /></ErrorBoundary>}
+
+        {slug === "website-design" && (
+          <section className="px-5 sm:px-8 lg:px-14 pt-[10vh]">
+            <div className="hairline pt-8 flex flex-wrap items-baseline gap-x-8 gap-y-3">
+              <span className="eyebrow">Websites for</span>
+              {industryPages.map((p) => (
+                <a key={p.slug} href={`/${p.slug}`} className="font-display text-[clamp(22px,2vw,30px)] hover:text-gold transition-colors">{p.eyebrow}</a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <ErrorBoundary silent><FAQ items={page.faqs} /></ErrorBoundary>
 

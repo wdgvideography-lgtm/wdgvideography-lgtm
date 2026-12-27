@@ -13,6 +13,8 @@ import AppDevelopment from "./pages/AppDevelopment";
 import ServicePage from "./pages/ServicePage";
 import GetAQuote from "./pages/GetAQuote";
 import { servicePages } from "./data/servicePages";
+import IndustryPage from "./pages/IndustryPage";
+import { industryPages } from "./data/industryPages";
 import WhatsAppButton from "./components/WhatsAppButton";
 
 function Router() {
@@ -26,6 +28,9 @@ function Router() {
       <Route path={"/app-development"} component={AppDevelopment} />
       {servicePages.map((p) => (
         <Route key={p.slug} path={`/${p.slug}`}>{() => <ServicePage slug={p.slug} />}</Route>
+      ))}
+      {industryPages.map((p) => (
+        <Route key={p.slug} path={`/${p.slug}`}>{() => <IndustryPage slug={p.slug} />}</Route>
       ))}
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
