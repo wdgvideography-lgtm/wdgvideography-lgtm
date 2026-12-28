@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { claimDarkNav, prefersReducedMotion, playVideo, pauseVideo } from "@/hooks/useReveal";
 import { CTA_LINES, CTA_UPM, CTA_CAP } from "./ctapath";
 import { whatsappLink } from "@/const";
+import { RingMeButton } from "@/components/RingMe";
 
 const LH = 0.86 * CTA_UPM; // line height in font units
 const PAD = 60;
@@ -80,7 +81,8 @@ export default function CTA() {
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="/contact" className="pill gold !text-[16px] !px-7 !py-4">Book a consultation →</a>
+          <RingMeButton className="pill gold !text-[16px] !px-7 !py-4" />
+          <a href="/contact" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">Send a message</a>
           <a href={whatsappLink("Hi Will, I'd like a price for my business.")} target="_blank" rel="noopener noreferrer" className="pill ghost !text-white hover:!bg-white hover:!text-foreground">Message me on WhatsApp</a>
         </div>
       </div>

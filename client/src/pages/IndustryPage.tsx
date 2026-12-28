@@ -69,6 +69,7 @@ export default function IndustryPage({ slug }: { slug: string }) {
           video={page.video} poster={page.poster} image={page.video ? undefined : page.image} imageAlt={page.imageAlt}
           from={website.priceFrom}
           primary={{ label: "Get my guide price", href: "/get-a-quote#website" }}
+          ringMe
           secondary={{ label: "WhatsApp Will", href: chat }}
         />
         <p className="sr-only">{page.h1}</p>

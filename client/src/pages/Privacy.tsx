@@ -7,7 +7,7 @@ import ErrorBoundary from "@/components/ErrorBoundary";
  *  client/src/lib/enquiry.ts sends the contact form to WDG Business Management
  *  (Supabase) and the Base44 email handler. Meta lead forms (Facebook and
  *  Instagram adverts) link here too. */
-const UPDATED = "27 December 2026";
+const UPDATED = "28 December 2026";
 
 export default function Privacy() {
   return (
@@ -32,7 +32,9 @@ export default function Privacy() {
 
         <h2>What we collect</h2>
         <ul>
-          <li><strong>When you send an enquiry:</strong> your name, email address, phone number (if you give it), the service you're interested in and your message.</li>
+          <li><strong>When you send an enquiry:</strong> your name, your email address or phone number (or both), the service you're interested in and your message, and the page you sent it from, including the name of the advert or tagged link that brought you to it.</li>
+          <li><strong>When you ask us to ring you back:</strong> your name, phone number, the best time to ring, your business name (if you give it) and the same page details.</li>
+          <li><strong>With either of those:</strong> we also keep your browser type and a scrambled code made from your IP address, only to stop spam, and delete them after 30 days.</li>
           <li><strong>When you become a client:</strong> the contact and billing details needed to quote, deliver the work and invoice you, plus the files and footage you share with us or that we film for you.</li>
           <li><strong>When you fill in a form on one of our Facebook or Instagram adverts:</strong> the details you give, such as your name, phone number, business name and the best time to ring you.</li>
           <li><strong>When you use our price checker:</strong> your answers, any notes you add and the contact details you give. If you send it, it becomes an enquiry like any other. With it we keep your browser type and a scrambled code made from your IP address, only to stop spam and repeated sending; we delete them after 30 days. Until then your answers are kept only in your own browser (for up to 30 days) so you don't lose them; your answers and details only reach us when you press send (the page does load our price list from our system as it opens).</li>

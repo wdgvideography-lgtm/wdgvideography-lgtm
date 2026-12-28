@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, claimDarkNav } from "@/hooks/useReveal";
 import { FILM, frameUrl } from "./buildFilm";
 import { whatsappLink } from "@/const";
+import { RingMeButton } from "@/components/RingMe";
 
 // The words follow the customer's problem: they get looked up, what's found lets them down, the work goes
 // elsewhere, and then the fix. The first and last chapters carry the buttons, so nobody has to scroll to ask.
@@ -35,8 +36,9 @@ function Headline({ lines, label }: { lines: string[]; label: string }) {
 function Closing({ dark = true }: { dark?: boolean }) {
   return (
     <div className="flex flex-wrap items-center gap-3 mt-7">
-      <a href="/get-a-quote" className="pill gold">Get my price</a>
-      <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`pill ghost ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>WhatsApp Will</a>
+      <RingMeButton />
+      <a href="/get-a-quote" className={`pill ghost ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>Get my price</a>
+      <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className={`pill ghost max-sm:!hidden ${dark ? "!text-white hover:!bg-white hover:!text-foreground" : ""}`}>WhatsApp Will</a>
       <p className={`w-full text-[13px] mt-1 pr-14 sm:pr-0 ${dark ? "text-white/80" : "text-muted-foreground"}`}>Websites from £800 · Films from £450 · Systems from £1,500</p>
     </div>
   );

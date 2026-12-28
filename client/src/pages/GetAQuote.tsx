@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { RingMeButton } from "@/components/RingMe";
 
 declare global { interface Window { WDGQuote?: { boot: () => void } } }
 
@@ -36,6 +37,7 @@ export default function GetAQuote() {
         <p className="rise text-lg text-muted-foreground max-w-xl mt-6 leading-relaxed" style={{ animationDelay: ".3s" }}>
           Answer a few quick questions and you'll see a guide price straight away. We'll then send your exact quote, usually within one working day. No sign-up.
         </p>
+        <p className="rise mt-6 mb-10" style={{ animationDelay: ".4s" }}><RingMeButton className="pill ghost">Rather talk? Ring me back</RingMeButton></p>
         <div className="mt-12 text-foreground" data-wdg-quote="videography">
           <noscript>Our price checker needs JavaScript. Use the <a href="/contact">contact form</a> or call 07584 065559.</noscript>
         </div>

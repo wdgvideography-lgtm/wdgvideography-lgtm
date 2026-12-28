@@ -16,6 +16,7 @@ import { servicePages } from "./data/servicePages";
 import IndustryPage from "./pages/IndustryPage";
 import { industryPages } from "./data/industryPages";
 import WhatsAppButton from "./components/WhatsAppButton";
+import RingMe from "./components/RingMe";
 
 function Router() {
   return (
@@ -70,6 +71,7 @@ function App() {
           <Toaster />
           <Router />
           <WhatsAppButton />
+          <RingMe />
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

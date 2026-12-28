@@ -148,6 +148,7 @@ export default function ServicePage({ slug }: { slug: string }) {
           video={t?.video} poster={t?.poster} image={t?.image ?? page.image} imageAlt={page.imageAlt} imagePosition={t?.imagePosition}
           from={page.priceFrom !== "Custom" ? page.priceFrom : undefined}
           primary={{ label: "Get an instant price", href: `/get-a-quote#${QUOTE_FLOW[page.slug] ?? ""}` }}
+          ringMe
           secondary={t?.secondary ?? { label: "See prices", href: "#prices" }}
         />
         {/* The visible H1 is the headline; this keeps the long-tail phrase for search without a second heading on screen. */}

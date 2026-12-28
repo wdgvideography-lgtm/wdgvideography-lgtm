@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { useReveal } from "@/hooks/useReveal";
+import { RingMeButton } from "@/components/RingMe";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -68,8 +69,9 @@ export default function Contact() {
       setError("Please enter your first name.");
       return;
     }
-    if (!formData.email.trim() || !EMAIL_RE.test(formData.email.trim())) {
-      setError("Please enter a valid email address.");
+    const email = formData.email.trim();
+    if (email ? !EMAIL_RE.test(email) : formData.phone.replace(/\D/g, "").length < 10) {
+      setError(email ? "Please enter a valid email address." : "Please add an email address or a phone number, whichever suits you.");
       return;
     }
     if (!formData.service) {
@@ -184,13 +186,14 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} noValidate className="space-y-7">
                   <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+                  <p className="text-[15px] text-muted-foreground">No time to type? <RingMeButton className="underline text-foreground font-medium">Ask Will to ring you</RingMeButton></p>
                   <div className="grid sm:grid-cols-2 gap-7">
                     {field("firstName", "First name *", { type: "text", autoComplete: "given-name", required: true, placeholder: "Will" })}
                     {field("lastName", "Last name", { type: "text", autoComplete: "family-name", placeholder: "Smith" })}
                   </div>
                   <div className="grid sm:grid-cols-2 gap-7">
-                    {field("email", "Email *", { type: "email", autoComplete: "email", required: true, placeholder: "you@business.co.uk" })}
-                    {field("phone", "Phone", { type: "tel", autoComplete: "tel", placeholder: "07…" })}
+                    {field("email", "Email", { type: "email", autoComplete: "email", placeholder: "you@business.co.uk" })}
+                    {field("phone", "Or phone", { type: "tel", autoComplete: "tel", placeholder: "07…" })}
                   </div>
                   <label className="block relative">
                     <span className="mono-tag text-muted-foreground">WHAT DO YOU NEED? *</span>

@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { clamp, prefersReducedMotion, useReveal } from "@/hooks/useReveal";
 import { SLIDER } from "./buildFilm";
 import { whatsappLink } from "@/const";
+import { RingMeButton } from "@/components/RingMe";
 
 /* Each job starts with the problem, in the customer's words, then what we do about it. */
 const JOBS = [
@@ -147,6 +148,7 @@ export function FirstLook() {
           <p className="text-[17px] text-muted-foreground max-w-[38ch]">Tell us what your business does. You get a guide price straight away, with no obligation, and Will gets back to you himself.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <a href="/get-a-quote" className="pill gold">Get my guide price</a>
+            <RingMeButton className="pill ghost" />
             <a href="tel:+447584065559" className="pill ghost">Call 07584 065559</a>
           </div>
         </div>

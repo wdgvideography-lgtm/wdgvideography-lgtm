@@ -12,6 +12,7 @@
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReveal, clamp, prefersReducedMotion, claimDarkNav, playVideo, pauseVideo } from "@/hooks/useReveal";
+import { RingMeButton } from "@/components/RingMe";
 
 /* ------------------------------------------------------------------ */
 /* PageHero                                                            */
@@ -29,6 +30,8 @@ export interface PageHeroProps {
   from?: string;
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
+  /** Adds the "Ring me back" button between the two links. */
+  ringMe?: boolean;
   compact?: boolean;
   id?: string;
 }
@@ -89,6 +92,7 @@ export function PageHero(p: PageHeroProps) {
             <p className="text-[17px] lg:text-lg leading-relaxed text-white/80 max-w-md">{p.lead}</p>
             <div className="flex flex-wrap items-center gap-3 mt-7">
               {p.primary && <a href={p.primary.href} className="pill gold">{p.primary.label}</a>}
+              {p.ringMe && <RingMeButton className="pill ghost text-white" />}
               {p.secondary && <a href={p.secondary.href} className="pill ghost text-white" {...(/^https?:/.test(p.secondary.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{p.secondary.label}</a>}
               {p.from && <span className="mono-tag text-white/60 ml-1">FROM <span className="text-gold">{p.from}</span></span>}
             </div>
