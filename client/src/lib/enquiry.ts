@@ -21,6 +21,7 @@ async function post(url: string, body: unknown): Promise<{ ok: boolean; error?: 
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
+      keepalive: true, // carries on if they leave the page
     });
     const data = await res.json().catch(() => ({}));
     return res.ok && data?.success === true ? { ok: true } : { ok: false, error: data?.error };
@@ -61,7 +62,10 @@ export async function sendEnquiry(p: EnquiryPayload): Promise<{ success: boolean
   return either(post(BM_ENDPOINT, { ...p, page }), post(EMAIL_ENDPOINT, forEmail));
 }
 
-async function either(a: ReturnType<typeof post>, b: ReturnType<typeof post>) {
+/** Done as soon as one has it; the slower one carries on behind. */
+async function either(a: ReturnType<typeof post>, b: ReturnType<typeof post>): Promise<{ success: boolean; error?: string }> {
+  const first = await Promise.race([a, b]);
+  if (first.ok) return { success: true };
   const [bm, email] = await Promise.all([a, b]);
   if (bm.ok || email.ok) return { success: true };
   return { success: false, error: bm.error || email.error || "Something went wrong. Please try again, or call 07584 065559." };
